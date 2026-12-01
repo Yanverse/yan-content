@@ -42,7 +42,7 @@
 > `obsidianmd/obsidian-releases` 已关闭 PR 提交，社区目录改为 Web 提交流程。
 
 1. 仓库已公开：`Yanverse/yan-content`。
-2. 确认 `manifest.json` 的 `version` 与 GitHub Release 的 tag 一致（当前 `1.0.0` / `v1.0.0`）。
+2. 确认 `manifest.json` 的 `version` 与 GitHub Release 的 tag 一致（当前 `1.0.0`，**tag 不带 v**）。
 3. 打开 [community.obsidian.md](https://community.obsidian.md)，用 Obsidian 账号登录。
 4. 在个人资料里关联 GitHub 账号，用于验证仓库归属。
 5. 添加插件，填写仓库地址 `Yanverse/yan-content`，提交。
