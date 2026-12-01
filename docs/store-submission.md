@@ -1,5 +1,7 @@
 # 插件商店提交说明
 
+> 状态：已通过自动审核并发布。目录页面：https://community.obsidian.md/plugins/yan-content
+
 本文件用于向 Obsidian 社区插件目录提交「内容分发助手（Yan-Content）」时使用。
 
 ## 一、商店展示信息
