@@ -1,16 +1,14 @@
 # NOTICE
 
-内容分发助手（Yan-Content）是基于开源项目 obsidian-wechat-converter 的衍生作品。
+内容分发助手（Yan-Content）是基于开源项目 obsidian-wechat-converter 的功能扩展版本。
 
-- 上游项目：https://github.com/DavidLam-oss/obsidian-wechat-converter
-- 上游作者：林小卫（DavidLam）
+- 上游地址：https://github.com/DavidLam-oss/obsidian-wechat-converter
 - 上游许可证：MIT
 - 本项目许可证：MIT（见 LICENSE）
 
-## 主要修改
+## 功能扩展说明
 
-- 插件标识与品牌改为「内容分发助手（Yan-Content）」（id: yan-content）。
-- 移除上游的 Pro 授权推广、赞助二维码、作者社群入口与相关购买链接。
+- 原插件定位为公众号排版与分发工具；本项目定位为多平台群发助手，在保留原排版能力的基础上补齐多平台草稿分发链路。
 - 多平台发布改为通过开源 WechatSync 浏览器扩展的本地 WebSocket 协议桥接。
 - 移除对上游静态资源 CDN 的图标依赖，内置平台图标随插件分发。
 - 配置项、排版引擎、卡片导出、公众号与飞书同步能力沿用上游实现。

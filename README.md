@@ -2,7 +2,7 @@
 
 把 Obsidian 里的 Markdown，一次性排成能直接用的内容：公众号长文、飞书文档、多平台草稿、图文卡片。
 
-插件基于林小卫（DavidLam）开源的 [obsidian-wechat-converter](https://github.com/DavidLam-oss/obsidian-wechat-converter)（MIT）改造，保留其排版与导出引擎，重做了品牌、授权与多平台分发链路。
+插件基于开源项目 [obsidian-wechat-converter](https://github.com/DavidLam-oss/obsidian-wechat-converter) 进行功能扩展：保留公众号排版与导出能力，增加多平台草稿分发、图文卡片与本地桥接。
 
 ## 三种工作模式
 
@@ -114,11 +114,9 @@ npm run lint      # 代码检查
 - `tests/`：Vitest 回归测试
 - `scripts/`：构建与发布辅助脚本
 
-## 许可与致谢
+## 许可
 
-- 本项目遵循 MIT，见 [LICENSE](LICENSE)。
-- 上游项目：[obsidian-wechat-converter](https://github.com/DavidLam-oss/obsidian-wechat-converter)，作者林小卫（DavidLam）。
-- 第三方组件许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)，修改说明见 [NOTICE](NOTICE)。
+本项目遵循 MIT，见 [LICENSE](LICENSE)。
 
 ## 版本
 

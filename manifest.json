@@ -6,5 +6,5 @@
 	"description": "把 Markdown 一键排版为公众号、飞书与多平台草稿，支持图文卡片导出与浏览器桥接。",
 	"author": "Yanverse",
 	"authorUrl": "https://github.com/Yanverse/yan-content",
-	"isDesktopOnly": false
+	"isDesktopOnly": true
 }

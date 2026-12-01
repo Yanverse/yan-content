@@ -95,7 +95,8 @@ describe('Settings - About Tab', () => {
 
     const credit = containerEl.textContent;
     expect(credit).toContain('开源与致谢');
-    expect(credit).toContain('MIT');
+    expect(credit).toContain('功能扩展');
+    expect(credit).toContain('向开发者致敬');
 
     expect(containerEl.querySelectorAll('.apple-settings-sponsor-card').length).toBe(0);
     expect(containerEl.querySelectorAll('.apple-settings-community-card').length).toBe(0);

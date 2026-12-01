@@ -2,7 +2,7 @@
 
 An Obsidian plugin that turns Markdown into publish-ready content: WeChat articles, Feishu docs, multi-platform drafts and image cards.
 
-Based on the MIT-licensed [obsidian-wechat-converter](https://github.com/DavidLam-oss/obsidian-wechat-converter) by DavidLam. The rendering engine is kept; branding, licensing and the multi-platform bridge are reworked.
+Based on the open-source [obsidian-wechat-converter](https://github.com/DavidLam-oss/obsidian-wechat-converter), extended with multi-platform drafting, image cards and a local bridge.
 
 ## Features
 
@@ -42,4 +42,4 @@ Quit Obsidian, install this plugin into `.obsidian/plugins/yan-content`, copy th
 
 ## License
 
-MIT. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+MIT. See [LICENSE](LICENSE).

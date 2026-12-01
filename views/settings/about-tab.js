@@ -136,7 +136,7 @@ export function renderAboutSettingsTab(tabInstance, containerEl) {
 
   const creditCard = creditSection.createDiv({ cls: 'apple-settings-author-card' });
   creditCard.createEl('p', {
-    text: '本项目基于林小卫（DavidLam）开源的 obsidian-wechat-converter 改造，遵循 MIT 协议。原始创意、排版引擎与大量工程实现来自上游项目，在此致谢。',
+    text: '本项目基于开源插件 obsidian-wechat-converter 进行功能扩展，向开发者致敬。',
   });
   const upstreamLink = creditCard.createEl('a', { text: '查看上游项目' });
   upstreamLink.onclick = (e) => {

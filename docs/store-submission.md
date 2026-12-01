@@ -13,7 +13,7 @@
 | author | Yanverse |
 | authorUrl | https://github.com/Yanverse/yan-content |
 | repo | Yanverse/yan-content |
-| isDesktopOnly | false（多平台桥接仅桌面端可用） |
+| isDesktopOnly | true（多平台桥接依赖桌面端 Node 环境） |
 
 ## 二、简介文案
 
@@ -60,7 +60,7 @@
 
 - **中文名称**：商店允许非英文名称，但审核可能要求描述清晰；如被要求，可改成 `Yan-Content` 作为 name，中文放 description。
 - **浏览器扩展依赖**：需在 README 与 PR 描述里写清「多平台发布依赖 WechatSync 扩展，不安装时插件其余功能正常」。
-- **桌面端限制**：桥接依赖 Node，移动端不可用；如审核要求，可把 `isDesktopOnly` 改为 `true`。
+- **桌面端限制**：桥接依赖 Node，移动端不可用；`isDesktopOnly` 已设为 `true`。
 - **本地端口**：审核会关注监听范围，README 已说明仅 `127.0.0.1`。
 - **GPL 边界**：仅通过协议调用 WechatSync，未复制其代码；NOTICE 已说明。
 
