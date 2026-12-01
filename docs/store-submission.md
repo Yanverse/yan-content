@@ -9,7 +9,7 @@
 | id | `yan-content` |
 | name | Yan-Content |
 | 中文名 | 内容分发助手（用于 README 与界面标题；商店 name 仅允许 Basic Latin） |
-| version | 1.0.2 |
+| version | 1.0.3 |
 | minAppVersion | 1.4.0 |
 | author | Yanverse |
 | authorUrl | https://github.com/Yanverse |
