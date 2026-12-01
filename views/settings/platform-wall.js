@@ -45,43 +45,6 @@ export function renderSectionHeader(containerEl, iconName, title) {
   return header;
 }
 
-/**
- * 官方高精度 Logo 映射表（同步自 xiaoweibox-mono/apps/home/src/app/obsidian-publisher/_config.ts）
- * @type {Record<string, string>}
- */
-export const OFFICIAL_PLATFORM_ICONS = {
-  xiaohongshu: 'xiaohongshu.ico',
-  douyin: 'douyin.ico',
-  toutiao: 'toutiao.webp',
-  zhihu: 'zhihu.ico',
-  weibo: 'weibo.ico',
-  juejin: 'juejin.webp',
-  bilibili: 'bilibili.ico',
-  baijiahao: 'baijiahao.ico',
-  jianshu: 'jianshu.ico',
-  yuque: 'yuque.webp',
-  douban: 'douban.ico',
-  x: 'x.ico',
-  csdn: 'csdn.ico',
-  segmentfault: 'segmentfault.webp',
-  oschina: 'oschina.ico',
-  cnblogs: 'cnblogs.ico',
-  '51cto': '51cto.webp',
-  imooc: 'imooc.webp',
-  netease: 'netease.webp',
-  sohu: 'sohu.ico',
-  sohufocus: 'sohufocus.ico',
-  dayu: 'dayu.ico',
-  yidian: 'yidian.ico',
-  woshipm: 'woshipm.ico',
-  xueqiu: 'xueqiu.ico',
-  eastmoney: 'eastmoney.ico',
-  smzdm: 'smzdm.ico',
-};
-
-const OFFICIAL_ICON_BASE_URL = 'https://xiaoweibox.top/obsidian-publisher/platforms';
-
-/** @type {Record<string, string>} */
 const PLATFORM_HOSTNAMES = {
   xiaohongshu: 'xiaohongshu.com',
   zhihu: 'zhihu.com',
@@ -172,11 +135,10 @@ export function renderLetterFallback(wrap, platform) {
 }
 
 /**
- * 渲染平台图标，具备三级容灾能力：
- * Stage 0: 内置离线高清 Base64 数据（27 个内置平台 0 网络请求 / 0 IP 泄露 / 离线立现 / 滚动不重载）
- * Stage 1: 未内置的自定义平台回退至 Xiaoweibox 官方高清静态资源
- * Stage 2: DuckDuckGo Favicon 镜像服务
- * Stage 3: 品牌色首字符方形徽标
+ * 渲染平台图标，具备两级容灾能力：
+ * Stage 0: 内置离线高清 Base64 数据（内置平台 0 网络请求 / 离线立现）
+ * Stage 1: 未内置的自定义平台回退至 DuckDuckGo Favicon 镜像
+ * Stage 2: 品牌色首字符方形徽标
  * @param {HTMLElement} iconWrap
  * @param {{ id: string, name: string, homepage?: string }} platform
  */
@@ -195,11 +157,8 @@ export function renderPlatformIcon(iconWrap, platform) {
     return;
   }
 
-  const officialFile = OFFICIAL_PLATFORM_ICONS[platform.id];
   const hostname = resolvePlatformHostname(platform);
-  const primarySrc = officialFile
-    ? `${OFFICIAL_ICON_BASE_URL}/${officialFile}`
-    : (hostname ? `https://icons.duckduckgo.com/ip3/${hostname}.ico` : '');
+  const primarySrc = hostname ? `https://icons.duckduckgo.com/ip3/${hostname}.ico` : '';
 
   if (primarySrc) {
     const img = iconWrap.createEl('img', {
@@ -212,15 +171,6 @@ export function renderPlatformIcon(iconWrap, platform) {
       },
     });
     img.onerror = () => {
-      // 若官方静态源失败且有备用域名，尝试 DuckDuckGo Favicon
-      if (officialFile && hostname) {
-        const ddgSrc = `https://icons.duckduckgo.com/ip3/${hostname}.ico`;
-        if (img.getAttribute('src') !== ddgSrc) {
-          img.setAttribute('src', ddgSrc);
-          return;
-        }
-      }
-      // 最终降级：移除裂图并渲染首字符微标
       img.remove();
       renderLetterFallback(iconWrap, platform);
     };

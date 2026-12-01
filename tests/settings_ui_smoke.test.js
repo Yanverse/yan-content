@@ -187,13 +187,13 @@ describe('AppleStyleSettingTab settings rendering - smoke test', () => {
     expect(accountGuideLink).not.toBeNull();
     expect(accountGuideLink?.textContent).toContain('查看图文指南 →');
     expect(accountGuideLink?.href).toBe(
-      'https://xiaoweibox.top/obsidian-publisher/guide#wechat-api'
+      'https://github.com/Yanverse/yan-content#readme'
     );
 
     accountGuideLink?.click();
 
     expect(plugin.openExternalUrl).toHaveBeenCalledWith(
-      'https://xiaoweibox.top/obsidian-publisher/guide#wechat-api'
+      'https://github.com/Yanverse/yan-content#readme'
     );
 
     const customCssGuideDescription = globalThis.__obsidianSettingInstancesRegistry.find(
@@ -206,13 +206,13 @@ describe('AppleStyleSettingTab settings rendering - smoke test', () => {
     const customCssGuideLink = customCssGuideDescription?.querySelector('a');
     expect(customCssGuideLink?.classList.contains('apple-settings-guide-link')).toBe(true);
     expect(customCssGuideLink?.href).toBe(
-      'https://xiaoweibox.top/obsidian-publisher/guide/custom-css'
+      'https://github.com/Yanverse/yan-content#readme'
     );
 
     customCssGuideLink.click();
 
     expect(plugin.openExternalUrl).toHaveBeenCalledWith(
-      'https://xiaoweibox.top/obsidian-publisher/guide/custom-css'
+      'https://github.com/Yanverse/yan-content#readme'
     );
   });
 
@@ -264,7 +264,7 @@ describe('AppleStyleSettingTab settings rendering - smoke test', () => {
 
     starButton.click();
 
-    expect(plugin.openExternalUrl).toHaveBeenCalledWith('https://github.com/DavidLam-oss/obsidian-wechat-converter');
+    expect(plugin.openExternalUrl).toHaveBeenCalledWith('https://github.com/Yanverse/yan-content');
   });
 
   it('pins the GitHub banner and tab bar inside a sticky header shell', () => {
@@ -472,80 +472,36 @@ describe('AppleStyleSettingTab settings rendering - smoke test', () => {
     expect(names).not.toContain('读取已选平台状态');
   });
 
-  it('shows Pro identity in the multi-platform panel without adding a settings-tab badge', () => {
-    const tab = renderTab(makePlugin({ multiPlatformSync: {
+  it('renders a neutral browser-bridge guide without Pro or quota copy', () => {
+    const enabledTab = renderTab(makePlugin({ multiPlatformSync: {
       enabled: true,
       port: 9527,
       token: 'token',
       supportedPlatforms: [],
       selectedPlatforms: [],
-      connectedClients: [{ extensionInstanceId: 'pro-client', status: 'connected', license: { state: 'pro', observedAt: Date.now() } }],
-      connection: { status: 'connected', checkedAt: Date.now(), platforms: [], capabilities: { proLicensed: true }, message: '' },
+      connectedClients: [],
+      connection: { status: 'connected', checkedAt: Date.now(), platforms: [], capabilities: {}, message: '' },
       recentTasks: [],
     } }));
+    const enabledPanel = enabledTab.containerEl.querySelector('.wechat-multiplatform-onboarding');
+    expect(enabledPanel?.textContent).toContain('桥接服务已开启');
+    expect(enabledPanel?.textContent).not.toContain('Pro');
+    expect(enabledPanel?.textContent).not.toContain('免费版');
 
-    const tabBadge = tab.containerEl.querySelector('.apple-settings-tab-multi .wechat-pro-identity-badge');
-    const panel = tab.containerEl.querySelector('.wechat-multiplatform-onboarding.is-pro');
-    expect(tabBadge).toBeNull();
-    expect(panel?.textContent).toContain('Pro 已激活');
-    expect(panel?.textContent).toContain('不再受免费版每日平台数量限制');
-  });
-
-  it('does not treat stale cached Pro identity as active when browser publishing is disabled', () => {
-    const tab = renderTab(makePlugin({ multiPlatformSync: {
+    const disabledTab = renderTab(makePlugin({ multiPlatformSync: {
       enabled: false,
       port: 9527,
       token: 'token',
       supportedPlatforms: [],
       selectedPlatforms: [],
       connectedClients: [],
-      connection: { status: 'connected', checkedAt: Date.now(), platforms: [], capabilities: { proLicensed: true }, message: '' },
-      recentTasks: [],
-    } }));
-
-    const panel = tab.containerEl.querySelector('.wechat-multiplatform-onboarding:not(.is-pro)');
-    expect(panel?.textContent).not.toContain('上次连接时识别为 Pro');
-    expect(panel?.textContent).toContain('免费版每天 3 个平台额度');
-    expect(panel?.textContent).not.toContain('多平台发布已解锁');
-    expect(panel?.textContent).not.toContain('不再受免费版每日平台数量限制');
-  });
-
-  it('renders cached (offline) Pro identity with a badge when the browser is disconnected but within the staleness window', () => {
-    const tab = renderTab(makePlugin({ multiPlatformSync: {
-      enabled: true,
-      port: 9527,
-      token: 'token',
-      supportedPlatforms: [],
-      selectedPlatforms: [],
-      // Disconnected client whose Pro snapshot is fresh (observedAt ~ now).
-      connectedClients: [{ extensionInstanceId: 'pro-cached', status: 'disconnected', license: { state: 'pro', observedAt: Date.now() } }],
       connection: { status: 'untested', checkedAt: 0, platforms: [], capabilities: {}, message: '' },
       recentTasks: [],
     } }));
-
-    const panel = tab.containerEl.querySelector('.wechat-multiplatform-onboarding.is-pro');
-    expect(panel?.textContent).toContain('Pro 身份已保留');
-    expect(panel?.textContent).toContain('重新连接浏览器即可刷新状态');
-    const badge = panel?.querySelector('.wechat-pro-identity-badge');
-    expect(badge?.textContent).toBe('Pro');
-  });
-
-  it('keeps the cached Pro badge visible even when browser publishing is toggled off', () => {
-    const tab = renderTab(makePlugin({ multiPlatformSync: {
-      enabled: false,
-      port: 9527,
-      token: 'token',
-      supportedPlatforms: [],
-      selectedPlatforms: [],
-      connectedClients: [{ extensionInstanceId: 'pro-cached', status: 'disconnected', license: { state: 'pro', observedAt: Date.now() } }],
-      connection: { status: 'untested', checkedAt: 0, platforms: [], capabilities: {}, message: '' },
-      recentTasks: [],
-    } }));
-
-    const panel = tab.containerEl.querySelector('.wechat-multiplatform-onboarding.is-pro');
-    expect(panel?.textContent).toContain('Pro 身份已保留');
-    const badge = panel?.querySelector('.wechat-pro-identity-badge');
-    expect(badge?.textContent).toBe('Pro');
+    const disabledPanel = disabledTab.containerEl.querySelector('.wechat-multiplatform-onboarding');
+    expect(disabledPanel?.textContent).toContain('安装开源 WechatSync 扩展');
+    expect(disabledPanel?.textContent).not.toContain('Pro');
+    expect(disabledPanel?.textContent).not.toContain('免费版');
   });
 
   it('does not expose hidden fallback-only platforms in the settings picker', () => {

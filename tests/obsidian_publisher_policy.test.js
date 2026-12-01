@@ -52,7 +52,7 @@ function createSignedPolicy(overrides = {}) {
     forceUpgradeObsidianPlugin: false,
     proUpgradeUrl: 'https://xiaoweibox.top/obsidian-publisher/pro',
     extensionUpgradeUrl: 'https://xiaoweibox.top/obsidian-publisher/download',
-    obsidianPluginUpgradeUrl: 'obsidian://show-plugin?id=wechat-converter',
+    obsidianPluginUpgradeUrl: 'obsidian://show-plugin?id=yan-content',
     ...overrides,
   };
   const signature = sign(null, Buffer.from(canonicalizePolicyPayload(payload), 'utf8'), privateKey)

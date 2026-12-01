@@ -52,6 +52,10 @@ showSyncModal(options = {}) {
   const accounts = this.plugin.settings.wechatAccounts || [];
   if (accounts.length === 0) {
     if (!options.modal) {
+      if (this.plugin.settings.openWechatSync?.enabled === true) {
+        this.showMultiPlatformSyncModal();
+        return;
+      }
       if (this.plugin.settings.feishuSync?.enabled) {
         this.showFeishuSyncModal();
         return;

@@ -440,15 +440,15 @@ runModeRenderWithDiagnostics(label, renderPromise, timeoutMs, expectedMode) {
       this._modeRenderTimer = null;
     }
     if (!settled && this.previewMode === targetMode && this.previewContainer) {
-      console.error(`[wechat-converter] ${label}渲染超过 ${Math.round(timeoutMs / 1000)}s 未落地（可能在数据构建处挂起）`);
-      this.showModeRenderFailure(label, new Error(`渲染超过 ${Math.round(timeoutMs / 1000)} 秒仍未完成，可能是数据构建卡住。请把开发者控制台里 [wechat-converter] 开头的输出发给开发者。`));
+      console.error(`[yan-content] ${label}渲染超过 ${Math.round(timeoutMs / 1000)}s 未落地（可能在数据构建处挂起）`);
+      this.showModeRenderFailure(label, new Error(`渲染超过 ${Math.round(timeoutMs / 1000)} 秒仍未完成，可能是数据构建卡住。请把开发者控制台里 [yan-content] 开头的输出发给开发者。`));
     }
   }, timeoutMs);
   this._modeRenderTimer = timerId;
 
   Promise.resolve(renderPromise)
     .catch((error) => {
-      console.error(`[wechat-converter] ${label}渲染失败:`, error);
+      console.error(`[yan-content] ${label}渲染失败:`, error);
       if (!settled && this.previewMode === targetMode && this.previewContainer) {
         this.showModeRenderFailure(label, error instanceof Error ? error : new Error(String(error)));
       }
@@ -484,7 +484,7 @@ showModeRenderFailure(label, error) {
   });
   failure.createEl('div', {
     cls: 'icard-preview-empty-desc',
-    text: '请打开开发者控制台（Ctrl/Cmd+Shift+I），把 [wechat-converter] 开头的红色输出发给开发者。',
+    text: '请打开开发者控制台（Ctrl/Cmd+Shift+I），把 [yan-content] 开头的红色输出发给开发者。',
   });
 }
 ,

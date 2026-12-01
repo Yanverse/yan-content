@@ -133,7 +133,7 @@ function renderMultiPlatformModalUI({
     settingsBtn.onclick = () => {
       modal.close();
       if (!view.openPluginSettings()) {
-        new Notice('请在设置中打开 Obsidian 发布助手并开启浏览器插件发布');
+        new Notice('请在设置中打开 内容分发助手并开启浏览器插件发布');
       }
     };
     const guideBtn = asElement(enableActions.createEl('button', { text: '查看安装教程' }));

@@ -112,7 +112,7 @@ describe("C04 平台能力隔离与降级验证", () => {
           on: vi.fn(),
         },
       };
-      const fakeManifest = { id: "obsidian-wechat-converter", version: "2.10.9" };
+      const fakeManifest = { id: "yan-content", version: "2.10.9" };
       const plugin = new AppleStylePlugin(fakeApp, fakeManifest);
       plugin.app = fakeApp;
 

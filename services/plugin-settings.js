@@ -156,6 +156,13 @@ export function createDefaultSettings() {
     // 动态 Frontmatter 变量插值（Phase 3，默认开启）
     enableFrontmatterInterpolation: true,
     multiPlatformSync: createDefaultMultiPlatformSyncSettings(),
+    // 开源多平台：WechatSync 扩展桥接（不使用开发者 Pro / license）
+    openWechatSync: {
+      enabled: true,
+      port: 9527,
+      token: '',
+      selectedPlatforms: [],
+    },
     feishuSync: createDefaultFeishuSyncSettings(),
     wechatAppId: '',
     wechatAppSecret: '',
@@ -190,6 +197,15 @@ export function normalizeLoadedSettings(loadedData, options = {}) {
   }
 
   settings.multiPlatformSync = normalizeMultiPlatformSyncSettings(settings.multiPlatformSync);
+  const openWechatSync = toRecord(settings.openWechatSync);
+  settings.openWechatSync = {
+    enabled: openWechatSync.enabled !== false,
+    port: Number(openWechatSync.port) > 0 ? Math.floor(Number(openWechatSync.port)) : 9527,
+    token: typeof openWechatSync.token === 'string' ? openWechatSync.token : '',
+    selectedPlatforms: Array.isArray(openWechatSync.selectedPlatforms)
+      ? openWechatSync.selectedPlatforms.map((id) => String(id)).filter(Boolean)
+      : [],
+  };
   settings.feishuSync = normalizeFeishuSyncSettings(settings.feishuSync);
 
   const normalizedDraftCache = normalizeDraftCache(settings.draftCache);

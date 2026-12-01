@@ -1,277 +1,125 @@
-简体中文 | [English README](https://github.com/DavidLam-oss/obsidian-wechat-converter/blob/main/README.en.md)
+# 内容分发助手（Yan-Content）
 
-# 📝 微信公众号排版转换器 (Wechat Converter)
+把 Obsidian 里的 Markdown，一次性排成能直接用的内容：公众号长文、飞书文档、多平台草稿、图文卡片。
 
-**让技术写作回归优雅与纯粹。长文排版 · 知识卡片 · 多平台同步，为创作者打造的全能发布助手。**
+插件基于林小卫（DavidLam）开源的 [obsidian-wechat-converter](https://github.com/DavidLam-oss/obsidian-wechat-converter)（MIT）改造，保留其排版与导出引擎，重做了品牌、授权与多平台分发链路。
 
-一款专为 Obsidian 打造的多合一排版与全平台发布增强插件。不仅解决了 Obsidian 到微信公众号文章与飞书云文档排版的“最后一公里”，更重磅推出了**多页图文卡片导出（Card Mode）**，并支持通过浏览器插件一键分发到知乎、掘金、小红书、CSDN 等平台。让您专注于内容创作，告别繁琐的格式调试与多端搬运。
+## 三种工作模式
 
-![Version](https://img.shields.io/badge/version-2.12.10-blue)
-![Obsidian](https://img.shields.io/badge/Obsidian-1.4.0+-purple)
-![License](https://img.shields.io/badge/license-MIT-green)
-![Chrome Companion](https://img.shields.io/badge/Chrome%20%E5%8D%8F%E5%90%8C%E6%89%A9%E5%B1%95-Obsidian%20%E5%8F%91%E5%B8%83%E5%8A%A9%E6%89%8B%E2%80%A2%E5%B7%B2%E4%B8%8A%E7%BA%BF-7c3aed)
-[![Sponsor](https://img.shields.io/badge/Sponsor-%E8%B5%9E%E5%8A%A9%E6%94%AF%E6%8C%81-ff69b4?logo=github-sponsors)](#support)
+| 模式 | 适用场景 | 产出 |
+| --- | --- | --- |
+| 长文排版 | 公众号长文、深度文章、教程 | 富文本预览、复制到公众号、直连草稿箱 |
+| 图文卡片 | 小红书、朋友圈、知识卡片 | 多页高清图片，3:4 / 3:5 / 9:16 |
+| 多平台分发 | 团队知识库、全网内容矩阵 | 通过本地桥接把草稿同步到各平台 |
 
-> ☕ **开源不易，如果这个插件帮您节省了排版与内容发布的时间，欢迎 [👉 扫码请作者喝杯咖啡](#support) 支持项目持续迭代！**
+## 功能
 
-> 📦 **本仓库不包含构建产物。** 直接使用请从 [Releases](https://github.com/DavidLam-oss/obsidian-wechat-converter/releases) 下载安装；本地开发请克隆后执行 `npm install && npm run build`。
+- **公众号**：主题与配色、代码块高亮、LaTeX 公式、Mermaid 图表、图片上传、草稿箱直连、留言与原文链接设置。
+- **飞书**：云文档同步、块级更新、图片与附件上传、双链模式。
+- **多平台**：与开源 WechatSync 浏览器扩展通过本地 WebSocket 桥接通信，支持知乎、掘金、CSDN、微博、B 站、小红书、头条等平台草稿；默认只填草稿，发布动作留给人工确认。
+- **卡片导出**：多页分页、封面、页码、水印、主题包、AI 配图（可选）。
+- **AI 编排**：接入自定义模型服务，生成版式与配图方案（可选）。
+- **配置安全**：保存前生成 `.bak` 快照，凭据被清空时拦截写入。
 
----
+## 系统要求
 
-## 🌟 三大核心创作与发布形态
+- Obsidian 1.4.0 及以上，桌面版（多平台桥接依赖 Node 运行环境）。
+- 多平台分发需要安装开源 [WechatSync](https://www.wechatsync.com/#install) 浏览器扩展，并在扩展里开启 MCP 连接。
+- 公众号直连需要公众号 AppID / AppSecret，并在微信后台配置 IP 白名单。
+- 飞书同步需要自建应用与相应权限。
 
-在转换器顶部，您可以根据分发场景随心切换三种不同内容形态：
+## 安装
 
+### 手动安装
+
+1. 从 [Releases](https://github.com/Yanverse/yan-content/releases) 下载最新压缩包，或直接下载 `main.js`、`manifest.json`、`styles.css`。
+2. 放入 `<你的库>/.obsidian/plugins/yan-content/`。
+3. 重启 Obsidian，在「设置 → 第三方插件」中启用「内容分发助手（Yan-Content）」。
+
+### 从源码构建
+
+```bash
+git clone https://github.com/Yanverse/yan-content.git
+cd yan-content
+npm install
+npm run build
 ```
-                    ┌─ 📱 长文排版模式 ──► 微信公众号文章（富文本复制 / 直连草稿箱）
-                    │
-Obsidian 笔记 ──────┼─ 🎴 知识卡片模式 ──► 多页高清图文卡片（小红书 / 朋友圈 / 社交分享）
-                    │
-                    └─ 🚀 多平台分发 ────► 飞书云文档 + 浏览器插件直达知乎/掘金/小红书/CSDN
+
+构建产物为 `main.js`、`manifest.json`、`styles.css`，复制到插件目录即可。
+
+### 从旧版迁移
+
+旧插件 id 为 `wechat-converter`。迁移时：
+
+1. 退出 Obsidian；
+2. 备份旧目录 `.obsidian/plugins/wechat-converter`；
+3. 安装新插件到 `.obsidian/plugins/yan-content`；
+4. 把旧目录的 `data.json` 复制到新目录（主题、公众号账号、桥接 Token 会保留）；
+5. 重新打开 Obsidian，确认插件已启用。
+
+## 首次配置
+
+### 公众号
+
+设置 → 内容分发助手 → 公众号：添加账号（AppID / AppSecret），在微信后台把当前公网 IP 加入白名单。
+
+### 飞书
+
+设置 → 内容分发助手 → 飞书：填写自建应用的 App ID、App Secret、目标文件夹 Token。
+
+### 多平台桥接
+
+1. 在 Chrome / Edge 安装开源 WechatSync 扩展；
+2. 打开扩展设置，启用「MCP 连接」，复制 Token；
+3. Obsidian → 设置 → 内容分发助手 → 多平台发布：确认端口 `9527`、粘贴 Token；
+4. 点「测试连接并读取平台」，看到已登录/未登录列表即连通。
+
+> 若本机同时安装了其他会占用 9527 端口的发布扩展，请先停用，否则会抢占桥接端口。
+
+## 数据与隐私
+
+- 桥接服务只监听 `127.0.0.1`，不对局域网或公网开放。
+- 公众号、飞书凭据只保存在本地 `data.json`，不会上传到任何自建服务器。
+- 插件不含统计、遥测或远程配置拉取。
+- 多平台发布使用浏览器里已登录的会话，不保存平台密码。
+
+## 常见问题
+
+**提示「浏览器扩展未连接」**
+确认扩展已安装并启用 MCP，Token 与插件设置一致；端口未被其他程序占用。
+
+**端口 9527 被占用**
+关闭其他发布类扩展或改插件端口（扩展侧需同步修改服务地址）。
+
+**公众号报 IP 不在白名单**
+在微信后台「基本配置 → IP 白名单」加入当前公网 IP；使用代理时加入代理出口 IP。
+
+**飞书同步失败**
+检查应用权限、文件夹 Token 与文档所有者 ID 是否正确。
+
+## 开发
+
+```bash
+npm install
+npm run build     # 生产构建
+npm test          # 单元测试
+npm run lint      # 代码检查
 ```
 
-| 模式 | 适用场景 | 核心亮点 |
-| :--- | :--- | :--- |
-| **📱 长文排版模式** | 微信公众号技术长文、深度报道、教程指南 | 毫秒级双模仿真预览、LaTeX 矢量公式抗清洗、Mermaid 原生转图、Mac 风格代码块、一键直连微信草稿箱 |
-| **🎴 知识卡片模式** *(✨重磅)* | 小红书图文笔记、朋友圈九宫格、即刻动态、知识卡片 | 6 套高颜值预设主题、3 种社交比例（3:4 / 3:5 / 9:16）、封面独立选图（AI 生图 / Unsplash / 本地配图）、离屏高清无损批量切图导出 |
-| **🚀 多平台分发** | 团队知识库沉淀、全网内容矩阵分发 | 飞书云文档 OpenAPI 深度同步（覆盖更新不改链接）；结合「Obsidian 发布助手」浏览器插件，免输密码一键推送到全网草稿箱 |
+目录概览：
 
----
+- `input.js`：插件入口与生命周期
+- `views/`：转换器、发布弹窗、设置页
+- `services/`：排版、同步、桥接、卡片导出等能力
+- `tests/`：Vitest 回归测试
+- `scripts/`：构建与发布辅助脚本
 
-## 🔥 核心杀手级特性
+## 许可与致谢
 
-### 1. 🎴 全新多页图文卡片模式 (Card Mode)
+- 本项目遵循 MIT，见 [LICENSE](LICENSE)。
+- 上游项目：[obsidian-wechat-converter](https://github.com/DavidLam-oss/obsidian-wechat-converter)，作者林小卫（DavidLam）。
+- 第三方组件许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)，修改说明见 [NOTICE](NOTICE)。
 
-专为社交媒体（小红书、朋友圈、即刻、微博等）打造的高颜值卡片生成器。无需借助第三方设计工具，直接将当前 Markdown 笔记转换为整套精美排版的多页图片卡片。
+## 版本
 
-#### 🎨 6 套精心调优的高级卡片主题
-内置 6 款高饱和、高质感的预设主题，覆盖从极简白、科技渐变蓝到黑金暗调：
-
-<table>
-  <tr>
-    <td align="center" width="33%"><b>极简白 · Simple White</b><br/><img src="images/card-mode/theme_simple_white.webp" /></td>
-    <td align="center" width="33%"><b>渐变蓝 · Gradient Blue</b><br/><img src="images/card-mode/theme_gradient_blue.webp" /></td>
-    <td align="center" width="33%"><b>黑金 · Dark Gold</b><br/><img src="images/card-mode/theme_dark_gold.webp" /></td>
-  </tr>
-  <tr>
-    <td align="center" width="33%"><b>森林绿 · Forest Green</b><br/><img src="images/card-mode/theme_forest_green.webp" /></td>
-    <td align="center" width="33%"><b>霓虹紫 · Neon Purple</b><br/><img src="images/card-mode/theme_neon_purple.webp" /></td>
-    <td align="center" width="33%"><b>玫瑰金 · Rose Gold</b><br/><img src="images/card-mode/theme_rose_gold.webp" /></td>
-  </tr>
-</table>
-
-#### 🛠️ 灵活的卡片工作台 & 独立选图
-- **排版 Token 定制**：自由调整比例（3:4 小红书首选 / 3:5 舒展版 / 9:16 全屏）、字号、行高、内边距、页码开关与水印文本。
-- **4 式封面预设**：纯文字排版、主题自适应版式、全屏意境大图、纯海报整页铺满。
-- **独立选图工作台**：
-  - **正文插图自动采纳**：自动提取正文首图，智能避开二维码、赞赏码等功能图片。
-  - **Unsplash 图库直搜**：中英文海量高清大图随选随换。
-  - **AI 智能生图工作台**：提炼文章核心观点，注入 3D 粘土、未来科技、温暖手绘等多种视觉风格，模拟生成并支持画廊多图对比。
-- **高清离屏切图导出**：基于现代化离屏快照引擎，单张卡片一键复制到系统剪贴板（零磁盘写入），或多页逐页批量导出 PNG，严格安全无外链泄漏。
-
-<table>
-  <tr>
-    <th align="center">排版 Token 与封面设置</th>
-    <th align="center">AI 智能配图与生图工作台</th>
-    <th align="center">有界逐页导出弹窗</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="images/card-mode/card_settings_style.webp" height="420" /></td>
-    <td align="center"><img src="images/card-mode/card_ai_cover.webp" height="420" /></td>
-    <td align="center"><img src="images/card-mode/card_export_dialog.webp" height="420" /></td>
-  </tr>
-</table>
-
----
-
-### 2. 📱 微信公众号排版与官方草稿箱深度直连
-
-彻底告别第三方格式化工具与编辑器排版错位，在 Obsidian 内部实现真正的“所见即所得”。
-
-- **毫秒级实时双模预览**：
-  - **手机仿真模式 (默认)**：提供 iPhone 边框与安全区视图，真实还原读者在手机微信中的第一视觉。
-  - **双向同步滚动**：左侧编辑，右侧如影随形，精准对齐。
-- **抗清洗渲染管线**：
-  - **LaTeX 数学公式**：全面支持 `$E=mc^2$` 与 `$$...$$`，采用独家纯矢量 SVG 渲染，无论放大多少倍都清晰锐利，完美抵抗微信编辑器清洗。
-  - **Mermaid 智能栅格化**：导出时自动将图表转为高清 PNG，保留原图配色，避开微信大尺寸 SVG 拦截。
-  - **Mac 风格代码块**：精致的三色控制按钮与行号展示，复制到公众号后 1:1 分毫不差。
-  - **横向滑动容器**：宽表格自动包裹横向滚动容器；支持 `> [!image-swipe]` 多图横向左右滑动展示。
-- **一键直连微信草稿箱**：
-  - 走微信官方 API，支持多账号快速切换（最多 5 个）。
-  - 图片极速并发上传，断点重试与幂等防重设计。
-  - 支持从微信永久素材库直接选封面，再次同步智能覆盖更新已关联草稿。
-
-<table>
-  <tr>
-    <th align="center">手机仿真模式</th>
-    <th align="center">数学公式与图表</th>
-    <th align="center">一键同步草稿箱</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="images/phone_style.png" height="400" /></td>
-    <td align="center"><img src="images/math_render.png" height="400" /></td>
-    <td align="center"><img src="images/wechat_sync_popup.png" height="400" /></td>
-  </tr>
-</table>
-
----
-
-### 3. 📄 飞书云文档原生发布
-
-直接发布到飞书云文档，用于团队协作沉淀与长效知识管理。
-
-- **一键同步到指定文件夹**：在插件内配置自建应用后，一键生成飞书 docx 文档。
-- **覆盖更新不换链接**：再次同步同一笔记时，优先智能更新原文档，文档链接终生不变。
-- **富媒体与语法全兼容**：完整保留本地图片、GIF 动图动画帧、Callout、任务列表、公式与图表。
-
-<table>
-  <tr>
-    <th align="center">飞书应用与目录配置</th>
-    <th align="center">发布与重新绑定弹窗</th>
-    <th align="center">同步后的飞书文档效果</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="images/feishu_settings_tab.png" height="380" /></td>
-    <td align="center"><img src="images/feishu_publish_modal.png" height="380" /></td>
-    <td align="center"><img src="images/feishu_doc_result.png" height="380" /></td>
-  </tr>
-</table>
-
----
-
-### 4. 🌐 多平台分发矩阵 (浏览器协同扩展)
-
-一处写作，全网分发。通过配套的 **「Obsidian 发布助手」** 浏览器插件，让多平台分发轻而易举。
-
-- **无感接管平台登录态**：知乎、掘金、CSDN、小红书等平台直接利用浏览器既有会话保存草稿，**Obsidian 不托管 Cookie，不内嵌第三方登录**，安全无忧。
-- **统一发布中心**：在发布弹窗中勾选目标平台后直接投递，任务进度与重试在浏览器助手侧清晰掌控。
-
-<table>
-  <tr>
-    <th align="center">选择分发目标</th>
-    <th align="center">浏览器扩展状态</th>
-    <th align="center">多平台任务中心</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="images/multiplatform_publish_modal.png" height="380" /></td>
-    <td align="center"><img src="images/multiplatform_platform_list.png" height="380" /></td>
-    <td align="center"><img src="images/multiplatform_task_center.png" height="380" /></td>
-  </tr>
-</table>
-
----
-
-## 🚀 极简上手指南
-
-1. **唤起插件**：点击 Obsidian 左侧 Ribbon 工具栏的 🪄 图标，或按下 `Cmd/Ctrl + P` 运行 `Open Wechat Converter`。
-2. **选择模式**：
-   - 需要发公众号长文：保持在 **「长文排版模式」**，右侧实时预览效果，满意后点击底部的 **[📋 复制到公众号]** 或 **[🚀 一键同步草稿箱]**。
-   - 需要发社交图文：切换到 **「图片卡片模式」**，在右侧面板定制比例、主题与封面，点击卡片上的悬浮按钮单张复制，或点击底部 **[导出卡片]** 批量生成。
-   - 需要分发多平台：点击 **[发布与分发]**，选择飞书云文档或勾选其他社交平台发送。
-
----
-
-## 🛠️ 高级功能与定制
-
-<details>
-<summary><b>🎨 自定义 CSS (扩展与覆盖内置主题)</b></summary>
-
-- 打开插件设置 → **微信公众号** → **自定义 CSS**。
-- 支持直接填写 CSS 代码，或指定 Vault 内的 Markdown / CSS 笔记作为外部样式源。
-- 样式安全隔离：自定义 CSS 仅作用于普通长文预览、复制与公众号文章草稿，严格与卡片模式、贴图模式隔离。
-</details>
-
-<details>
-<summary><b>✍️ 中文标点标准化规则 (仅影响输出，保护源码)</b></summary>
-
-- 开启位置：排版设置面板 → `正文标点标准化`。
-- **严格安全**：仅在预览、复制与同步输出时进行替换，**绝不修改原始 Markdown 笔记**。
-- **自动转全角**：常见英文标点 `, . : ? ! ; ( ) "` 会在中文语境下自动转换为标准中文标点。
-- **技术场景智能保护**：自动避开行内代码、代码块、URL、邮箱、数学记号、函数调用（如 `foo(x, y)`）、浮点数与英文原句。
-</details>
-
-<details>
-<summary><b>🖼️ 微信公众号独立贴图模式</b></summary>
-
-- 在顶部切换到 **微信贴图模式**，适合图文配图类草稿（最多 20 张图片 + 纯文本文案）。
-- 支持从当前正文、文档属性、本地文件或公众号永久素材库快速整理图片，自由拖拽排序。
-- 确认标题与纯文本后，一键直连微信草稿箱。
-</details>
-
-<details>
-<summary><b>🔧 微信 IP 白名单代理支持 (解决动态 IP 报错)</b></summary>
-
-微信开放平台要求在公众号后台配置 IP 白名单。若你的网络经常变动（家庭宽带、移动热点、VPN），可以在设置中配置 API 代理：
-- **官方中转**：支持直接使用免部署的官方中转 Token。
-- **自建代理**：支持通过 Cloudflare Worker 自行部署，详细步骤请参见 [PROXY_GUIDE.md](./PROXY_GUIDE.md)。
-</details>
-
-<details>
-<summary><b>🔐 隐私安全与权限保障</b></summary>
-
-- 插件默认纯本地运行，不含任何远程遥测代码，不上传笔记内容。
-- 系统剪贴板仅在用户主动点击“复制”按钮时单向写入，绝不读取剪贴板。
-- 多平台登录态完全由浏览器负责，插件不存储任何第三方平台的账密与 Cookie。
-</details>
-
----
-
-## 📦 安装方式
-
-### 方式一：社区插件市场安装（推荐 ⭐）
-1. 打开 Obsidian 的 **设置 (Settings)** → **社区插件 (Community plugins)**。
-2. 关闭 **限制模式 (Safe mode)**，点击 **浏览 (Browse)**。
-3. 搜索 `Wechat converter` 或 `微信公众号排版转换器`，点击安装并启用。
-
-### 方式二：BRAT 安装（尝鲜 Beta 版）
-1. 安装并启用社区插件 BRAT。
-2. 添加 GitHub 仓库：`DavidLam-oss/obsidian-wechat-converter`。
-
-### 方式三：GitHub Releases 手动安装
-1. 从 [GitHub Releases](https://github.com/DavidLam-oss/obsidian-wechat-converter/releases) 下载最新的 `obsidian-wechat-converter.zip`。
-2. 解压后放入 Obsidian 仓库的 `.obsidian/plugins/obsidian-wechat-converter/` 目录中。
-3. 重启 Obsidian 或在设置中刷新并启用插件。
-
----
-
-## ☕ 支持与赞助 <a id="support"></a>
-
-Wechat Converter 始终保持免费开源。如果它提升了您的写作与发布效率，欢迎请作者喝杯咖啡！
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center" width="240">
-        <img src="images/support-wechat.png" alt="微信赞赏码" width="180" /><br />
-        <sub><b>微信赞赏</b></sub>
-      </td>
-      <td align="center" width="240">
-        <img src="images/support-alipay.jpg" alt="支付宝收款码" width="180" /><br />
-        <sub><b>支付宝</b></sub>
-      </td>
-    </tr>
-  </table>
-  <p><i>❤️ 开源不易，感谢每一位支持项目持续迭代的创作者！</i></p>
-</div>
-
----
-
-## 👨‍💻 关于作者 (About Author)
-
-**DavidLam (林小卫很行)** —— 一名热衷于探索知识生产力、AI 落地与技术写作的创作者与独立开发者。
-
-- 🌐 **个人主页**：[xiaoweibox.top](https://xiaoweibox.top/) —— 记录技术探索、折腾心得与生活随笔
-- 📚 **Obsidian 专栏**：[小卫的 Obsidian 深度实践](https://xiaoweibox.top/blog/obsidian) —— 与本插件深度配套，系统分享个人知识库（PKM）搭建、高阶工作流与提效秘籍
-- 📢 **微信公众号**：微信扫码关注 **「林小卫很行」**，第一时间获取本插件更新动态、Obsidian 排版黑科技与前沿效率工具分享。
-
-<div align="center">
-  <img src="images/wechat-official-qr.png" alt="微信公众号：林小卫很行" width="160" /><br />
-  <sub><b>扫码关注公众号「林小卫很行」</b><br/>获取更多 Obsidian 高阶工作流、AI 写作黑科技与插件更新动态</sub>
-</div>
-
----
-
-## 🤝 贡献与许可
-
-- 欢迎提交 [Issue](https://github.com/DavidLam-oss/obsidian-wechat-converter/issues) 提出宝贵意见或 Bug 反馈。
-- 本项目采用 [MIT License](LICENSE) 授权。
+当前版本 `1.0.0`。变更记录见 [Releases](https://github.com/Yanverse/yan-content/releases)。

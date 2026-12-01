@@ -31,7 +31,6 @@ import {
 } from '../services/announcement-service.js';
 import {
   renderMultiPlatformOnboardingGuide,
-  mountPromoCard,
 } from '../views/settings/multi-platform-onboarding.js';
 
 const baseAnnouncement = {
@@ -136,61 +135,10 @@ describe('multi-platform-onboarding', () => {
     };
   }
 
-  it('mountPromoCard renders promo card and CTA button driven by announcement data', () => {
-    const slot = createMockElement();
+  it('renders onboarding guide without promo slot for free users', () => {
+    const container = createMockElement();
     const openExternalUrl = vi.fn();
-    mountPromoCard(slot, baseAnnouncement, {
-      openExternalUrl,
-      tab: {},
-      Notice: class {},
-    });
-
-    const promoCard = slot.children.find((c) => c.cls === 'wechat-multiplatform-promo-card');
-    expect(promoCard).toBeDefined();
-
-    const footer = promoCard.children.find((c) => c.cls === 'wechat-multiplatform-promo-footer');
-    const proBtn = footer.children.find((c) => c.cls?.includes('wechat-multiplatform-pro-cta'));
-    expect(proBtn).toBeDefined();
-
-    proBtn.onclick();
-    expect(openExternalUrl).toHaveBeenCalledWith(
-      expect.anything(),
-      expect.stringContaining('promo=double11')
-    );
-  });
-
-  it('mountPromoCard renders tip wrap and avoids coupon button when couponCode is omitted', () => {
-    const slot = createMockElement();
-    const openExternalUrl = vi.fn();
-    mountPromoCard(
-      slot,
-      { ...baseAnnouncement, couponCode: '', footerTip: '⚡ 直降优惠 · 免码直享' },
-      {
-        openExternalUrl,
-        tab: {},
-        Notice: class {},
-      }
-    );
-
-    const promoCard = slot.children.find((c) => c.cls === 'wechat-multiplatform-promo-card');
-    const footer = promoCard.children.find((c) => c.cls === 'wechat-multiplatform-promo-footer');
-
-    const couponWrap = footer.children.find((c) => c.cls === 'wechat-multiplatform-promo-coupon-wrap');
-    expect(couponWrap).toBeUndefined();
-
-    const tipWrap = footer.children.find((c) => c.cls === 'wechat-multiplatform-promo-tip-wrap');
-    expect(tipWrap).toBeDefined();
-    const tipText = tipWrap.children.find((c) => c.text === '⚡ 直降优惠 · 免码直享');
-    expect(tipText).toBeDefined();
-
-    const proBtn = footer.children.find((c) => c.cls?.includes('wechat-multiplatform-pro-cta'));
-    expect(proBtn).toBeDefined();
-  });
-
-  it('renders promo slot for free users and skips completely for Pro users', () => {
-    const freeContainer = createMockElement();
-    const openExternalUrl = vi.fn();
-    renderMultiPlatformOnboardingGuide({}, freeContainer, {
+    renderMultiPlatformOnboardingGuide({}, container, {
       isProLicensed: false,
       isProCached: false,
       isPublishingEnabled: false,
@@ -201,30 +149,10 @@ describe('multi-platform-onboarding', () => {
       Notice: class {},
     });
 
-    const promoSlot = freeContainer.children.find((c) => c.cls === 'wechat-multiplatform-promo-slot');
-    expect(promoSlot).toBeDefined();
+    const promoSlot = container.children.find((c) => c.cls === 'wechat-multiplatform-promo-slot');
+    expect(promoSlot).toBeUndefined();
 
-    const proContainer = createMockElement();
-    renderMultiPlatformOnboardingGuide({}, proContainer, {
-      isProLicensed: true,
-      isProCached: false,
-      isPublishingEnabled: true,
-      hasEverConnected: true,
-      proLicense: {},
-      formatProLicenseObservedAgo: () => '',
-      openExternalUrl,
-      Notice: class {},
-    });
-
-    const proPromoSlot = proContainer.children.find((c) => c.cls === 'wechat-multiplatform-promo-slot');
-    expect(proPromoSlot).toBeUndefined();
-
-    const guide = proContainer.children.find((c) => c.cls?.includes('wechat-multiplatform-onboarding'));
-    const badge = guide.children.find((c) => c.text === 'Pro');
-    expect(badge).toBeDefined();
-
-    const actions = guide.children.find((c) => c.cls === 'wechat-multiplatform-onboarding-actions');
-    const proBtn = actions.children.find((c) => c.text === '查看 Pro 权益');
-    expect(proBtn).toBeDefined();
+    const guide = container.children.find((c) => c.cls?.includes('wechat-multiplatform-onboarding'));
+    expect(guide).toBeDefined();
   });
 });

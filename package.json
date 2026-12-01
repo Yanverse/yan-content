@@ -1,6 +1,6 @@
 {
-	"name": "obsidian-wechat-converter",
-	"version": "2.12.10",
+	"name": "yan-content",
+	"version": "1.0.0",
 	"description": "Obsidian plugin for WeChat articles, Feishu cloud docs, and multi-platform publishing.",
 	"main": "main.js",
 	"scripts": {
@@ -24,12 +24,10 @@
 		"measure:latency:stability": "node scripts/measure-native-latency.mjs --rounds 5",
 		"release:pack": "bash package-release.sh",
 		"release:validate": "node scripts/release-validate.mjs",
-		"release:verify-gitee": "node scripts/verify-gitee-release.mjs",
 		"release:dryrun": "npm run review:guard",
 		"scan:guard": "npm run lint && node scripts/check-scan-risk-patterns.mjs && npm run check:size",
 		"review:guard": "npm run scan:guard && npm run check:styles && npm run check:build-artifacts && npm test -- --run && npm run release:pack && npm run release:validate",
-		"lint": "eslint . --max-warnings 0",
-		"deploy:server": "rsync -avz --exclude 'node_modules' --exclude 'database.db' --exclude '*.log' ./server/ tencent:~/wechat-proxy/ && ssh tencent 'cd ~/wechat-proxy && npm install --production && /root/.nvm/versions/node/v22.22.0/bin/pm2 restart wechat-proxy || /root/.nvm/versions/node/v22.22.0/bin/pm2 start app.js --name wechat-proxy'"
+		"lint": "eslint . --max-warnings 0"
 	},
 	"keywords": [
 		"obsidian",
@@ -38,7 +36,7 @@
 		"style",
 		"formatter"
 	],
-	"author": "DavidLam | 公众号：林小卫很行",
+	"author": "Yanverse",
 	"license": "MIT",
 	"devDependencies": {
 		"@eslint/js": "^9.39.4",

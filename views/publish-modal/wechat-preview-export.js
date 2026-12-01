@@ -131,7 +131,7 @@ openPluginSettings() {
   if (!settingApi || typeof settingApi.open !== 'function') return false;
 
   settingApi.open();
-  const tabId = this.plugin?.manifest?.id || 'wechat-converter';
+  const tabId = this.plugin?.manifest?.id || 'yan-content';
   if (typeof settingApi.openTabById === 'function') {
     settingApi.openTabById(tabId);
   }

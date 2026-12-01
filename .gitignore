@@ -70,3 +70,26 @@ lib/mathjax-plugin.js
 
 # HyperFrames promo project (large local renders)
 videos/
+
+# Public docs whitelist
+!docs/store-submission.md
+
+# Upstream-only / internal directories kept out of this fork's repository
+.agents/
+server/
+RELEASE_NOTES/
+.github/
+.githooks/
+images/
+
+# Upstream development docs superseded by README / NOTICE
+AGENTS.md
+CLAUDE.md
+OBSIDIAN_SCAN_CHECKLIST.md
+TEST.md
+TEST_CUSTOM_CSS.md
+TEST_MATH.md
+PROXY_GUIDE.md
+RELEASING.md
+CONTRIBUTING.md
+README.zh-CN.md

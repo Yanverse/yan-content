@@ -40,7 +40,7 @@ describe('AppleStyleView native render + lifecycle', () => {
 
   it('getDisplayText should keep the unified plugin title', () => {
     const view = new AppleStyleView(null, { settings: {} });
-    expect(view.getDisplayText()).toBe('Obsidian 发布助手');
+    expect(view.getDisplayText()).toBe('内容分发助手');
   });
 
   it('onOpen should keep the landing placeholder until a markdown note is clicked', async () => {

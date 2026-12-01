@@ -64,11 +64,12 @@ import {
 import { drainCaptureQueue } from './services/card-render-capture.js';
 import { normalizeVaultPath } from './services/path-utils.js';
 import { checkCredentialDowngrade, isRecord, canonicalJsonEqual } from './services/settings-guard.js';
+import { disposeOpenWechatSyncBridge, getOpenWechatSyncBridge } from './services/open-wechatsync-service.js';
 
 const CUSTOM_CSS_PREVIEW_REFRESH_DELAY_MS = 650;
 
 /**
- * 📝 Obsidian 发布助手主插件
+ * 📝 内容分发助手主插件
  */
 class AppleStylePlugin extends Plugin {
   /* eslint-disable @typescript-eslint/no-unsafe-argument -- reason: constructor forwards dynamic Obsidian app and manifest arguments to base Plugin */
@@ -87,7 +88,7 @@ class AppleStylePlugin extends Plugin {
   /* eslint-enable @typescript-eslint/no-unsafe-argument -- reason: close the scoped disable block above */
 
   async onload() {
-    console.debug('📝 正在加载 Obsidian 发布助手...');
+    console.debug('📝 正在加载 内容分发助手...');
 
     await this.loadSettings();
 
@@ -107,6 +108,21 @@ class AppleStylePlugin extends Plugin {
       id: 'open-apple-converter',
       name: `打开${APPLE_STYLE_VIEW_TITLE}`,
       callback: () => this.openConverter(),
+    });
+
+    this.addCommand({
+      id: 'open-open-multiplatform-publish',
+      name: '开源多平台发布（WechatSync）',
+      callback: async () => {
+        let view = /** @type {{ showMultiPlatformSyncModal?: (options?: Record<string, unknown>) => unknown } | null} */ (this.getConverterView());
+        if (!view) {
+          await this.openConverter();
+          view = /** @type {{ showMultiPlatformSyncModal?: (options?: Record<string, unknown>) => unknown } | null} */ (this.getConverterView());
+        }
+        if (typeof view?.showMultiPlatformSyncModal === 'function') {
+          await view.showMultiPlatformSyncModal();
+        }
+      },
     });
 
     this.addCommand({
@@ -138,6 +154,12 @@ class AppleStylePlugin extends Plugin {
 
     this.app.workspace.onLayoutReady(() => {
       this.migrateLegacyConverterLeafTitles().catch((error) => console.warn('同步转换器标题失败:', error));
+      // 开源多平台桥常驻：Obsidian 启动即监听，扩展连接后不再随弹窗关闭断开
+      if (this.settings.openWechatSync?.enabled === true) {
+        getOpenWechatSyncBridge(this).start().catch((error) => {
+          console.warn('[OpenWechatSync] warm start failed:', error);
+        });
+      }
     });
 
     if (typeof this.app.vault.on === 'function') {
@@ -175,7 +197,7 @@ class AppleStylePlugin extends Plugin {
 
     this.startWechatSyncBridgeInBackground('plugin-load');
 
-    console.debug('✅ Obsidian 发布助手加载完成');
+    console.debug('✅ 内容分发助手加载完成');
   }
 
   /**
@@ -409,6 +431,10 @@ class AppleStylePlugin extends Plugin {
 
   startWechatSyncBridgeInBackground(reason = 'manual') {
     const pluginSettings = getPluginSettings(this);
+    // Open mode uses the open-source WechatSync bridge; do not start the
+    // upstream proprietary bridge (it would occupy port 9527 and reject the
+    // open extension handshake).
+    if (pluginSettings['openWechatSync']?.enabled === true) return;
     const settings = normalizeMultiPlatformSyncSettings(pluginSettings['multiPlatformSync']);
     if (!settings.enabled) return;
 
@@ -439,7 +465,7 @@ class AppleStylePlugin extends Plugin {
       raw = `${this.manifest.dir}/data.json`;
     } else {
       const configDir = this.app?.vault?.configDir;
-      const pluginId = this.manifest?.id || 'obsidian-wechat-converter';
+      const pluginId = this.manifest?.id || 'yan-content';
       if (configDir && typeof configDir === 'string') {
         raw = `${configDir}/plugins/${pluginId}/data.json`;
       }
@@ -464,7 +490,7 @@ class AppleStylePlugin extends Plugin {
       const { settings } = normalizeLoadedSettings(isRecord(rawFallback) ? rawFallback : null, { isVirginInstall: false });
       this._committedSettings = JSON.parse(JSON.stringify(settings));
       setPluginSettings(this, settings);
-      new Notice('微信发布助手：存储适配器不可用，已进入安全保护模式');
+      new Notice('内容分发助手：存储适配器不可用，已进入安全保护模式');
       return;
     }
 
@@ -543,7 +569,7 @@ class AppleStylePlugin extends Plugin {
     const { settings } = normalizeLoadedSettings(isRecord(loadedRaw) ? loadedRaw : null, { isVirginInstall: false });
     this._committedSettings = JSON.parse(JSON.stringify(settings));
     setPluginSettings(this, settings);
-    new Notice('微信发布助手：检测到配置文件读取异常，已进入安全保护模式，原文件已受保护');
+    new Notice('内容分发助手：检测到配置文件读取异常，已进入安全保护模式，原文件已受保护');
   }
   /* eslint-enable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-argument -- reason: close the scoped disable block above */
 
@@ -747,6 +773,7 @@ class AppleStylePlugin extends Plugin {
         console.warn('停止浏览器插件连接失败:', error);
       });
     }
+    await disposeOpenWechatSyncBridge(this);
     // 释放卡片捕获排队与视图生命周期资源（§5.4「关闭视图/卸载插件时取消未完成工作」）
     drainCaptureQueue('plugin-unloaded');
     try {
@@ -765,7 +792,7 @@ class AppleStylePlugin extends Plugin {
     } catch {
       // 容错：工作区可能正在卸载或已清理
     }
-    console.debug('📝 Obsidian 发布助手已卸载');
+    console.debug('📝 内容分发助手已卸载');
   }
 }
 

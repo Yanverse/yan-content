@@ -146,7 +146,7 @@ describe('AppleStyleView - sync action modal flows', () => {
     configBtn.onclick();
 
     expect(notices.length).toBeGreaterThan(0);
-    expect(notices[notices.length - 1].message).toContain('请在设置中打开 Obsidian 发布助手并配置公众号账号');
+    expect(notices[notices.length - 1].message).toContain('请在设置中打开 内容分发助手并配置公众号账号');
   });
 
   it('showSyncFailureActions should trigger retry callback when user clicks retry', async () => {
@@ -175,7 +175,7 @@ describe('AppleStyleView - sync action modal flows', () => {
     settingsBtn.onclick();
 
     expect(notices.length).toBeGreaterThan(0);
-    expect(notices[notices.length - 1].message).toContain('请在设置中打开 Obsidian 发布助手并配置公众号账号');
+    expect(notices[notices.length - 1].message).toContain('请在设置中打开 内容分发助手并配置公众号账号');
   });
 
   it('showSyncFailureActions should let users unlink a stale draft and retry as a new draft', async () => {
@@ -255,8 +255,8 @@ describe('AppleStyleView - sync action modal flows', () => {
     expect(guideBtn).not.toBeNull();
 
     guideBtn.onclick();
-    expect(openedUrl).toContain('xiaoweibox.top/obsidian-publisher/guide');
-    expect(openedUrl).toContain('#wechat-api');
+    expect(openedUrl).toContain('github.com/Yanverse/yan-content');
+    expect(openedUrl).toContain('#readme');
   });
 
   it('showSyncFailureActions should fallback to generic IP text when IP cannot be extracted', () => {

@@ -1,4 +1,4 @@
-/*
+﻿/*
 ## 核心功能
 
 实现插件设置页中的 settings tab shell 配置界面能力。
@@ -35,6 +35,7 @@ import {
   renderFeishuSettingsTab,
   renderMultiPlatformSettingsTab,
 } from '../apple-style-view-shared.js';
+import { renderOpenMultiPlatformSettingsTab } from './open-multi-platform-tab.js';
 
 /**
  * Resolve the settings pane's effective (opaque) background color.
@@ -235,9 +236,14 @@ const settingsTabShellMethods = {
     }
 
     this.renderWechatSettingsTab(wechatContent);
-    renderMultiPlatformSettingsTab(this, multiContent, { obsidianApi });
+    if (this.plugin?.settings?.openWechatSync?.enabled === true) {
+      renderOpenMultiPlatformSettingsTab(this, multiContent);
+    } else {
+      renderMultiPlatformSettingsTab(this, multiContent, { obsidianApi });
+    }
     containerEl.scrollTop = previousScrollTop;
   },
 };
 
 export { settingsTabShellMethods };
+

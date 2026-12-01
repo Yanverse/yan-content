@@ -64,7 +64,7 @@ describe('AppleStylePlugin - openConverter title refresh', () => {
       type: 'apple-style-converter',
       state: {},
       icon: 'wand',
-      title: 'Obsidian 发布助手',
+      title: '内容分发助手',
       active: true,
     });
     expect(revealLeaf).toHaveBeenCalledWith(staleLeaf);
@@ -79,7 +79,7 @@ describe('AppleStylePlugin - openConverter title refresh', () => {
         type: 'apple-style-converter',
         state: { keep: true },
         icon: 'wand',
-        title: 'Obsidian 发布助手',
+        title: '内容分发助手',
       })),
       setViewState,
     };
@@ -105,7 +105,7 @@ describe('AppleStylePlugin - openConverter title refresh', () => {
         type: 'apple-style-converter',
         state: { keep: true },
         icon: 'wand',
-        title: 'Obsidian 发布助手',
+        title: '内容分发助手',
       })),
       setViewState: vi.fn().mockResolvedValue(undefined),
     };
@@ -140,7 +140,7 @@ describe('AppleStylePlugin - openConverter title refresh', () => {
         type: 'apple-style-converter',
         state: { from: 'restore' },
         icon: 'wand',
-        title: 'Obsidian 发布助手',
+        title: '内容分发助手',
       })),
       setViewState: freshLeafSetViewState,
     };
@@ -158,7 +158,7 @@ describe('AppleStylePlugin - openConverter title refresh', () => {
       type: 'apple-style-converter',
       state: { from: 'restore' },
       icon: 'wand',
-      title: 'Obsidian 发布助手',
+      title: '内容分发助手',
       active: false,
     });
     expect(freshLeafSetViewState).not.toHaveBeenCalled();

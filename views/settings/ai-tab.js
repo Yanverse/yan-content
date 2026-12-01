@@ -50,7 +50,7 @@ import { showEditAiProviderModal } from "./ai-provider-modal.js";
 import { renderSectionHeader } from "./platform-wall.js";
 import { AI_CARD_COVER_STYLES } from "../../services/card-ai-image.js";
 
-export const UNSPLASH_API_KEY_GUIDE_URL = "https://xiaoweibox.top/chats/unsplash-api-key";
+export const UNSPLASH_API_KEY_GUIDE_URL = "https://github.com/Yanverse/yan-content#readme";
 
 /**
  * 安全打开外部链接

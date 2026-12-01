@@ -44,9 +44,9 @@ import { resolveCustomCssSource } from '../../services/custom-css-source.js';
 import { compileCustomCss } from '../../services/custom-css-compiler.js';
 
 const WECHAT_ACCOUNT_SETUP_GUIDE_URL =
-  'https://xiaoweibox.top/obsidian-publisher/guide#wechat-api';
+  'https://github.com/Yanverse/yan-content#readme';
 const CUSTOM_CSS_GUIDE_URL =
-  'https://xiaoweibox.top/obsidian-publisher/guide/custom-css';
+  'https://github.com/Yanverse/yan-content#readme';
 
 
 /**
@@ -462,7 +462,7 @@ const wechatSettingsMethods = {
     });
     officialText.createEl('a', {
       text: '获取官方中转 Token ➔',
-      href: 'https://xiaoweibox.top/chats/wechat-proxy-service',
+      href: 'https://github.com/Yanverse/yan-content#readme',
       cls: 'wechat-proxy-link',
     });
 
@@ -481,7 +481,7 @@ const wechatSettingsMethods = {
     });
     selfHostedText.createEl('a', {
       text: '查看自建部署指南 ➔',
-      href: 'https://xiaoweibox.top/chats/wechat-proxy',
+      href: 'https://github.com/Yanverse/yan-content#readme',
       cls: 'wechat-proxy-link',
     });
 

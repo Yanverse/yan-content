@@ -273,7 +273,7 @@ export async function trackUnsplashDownload(downloadLocation, apiKey, requestUrl
     });
     return true;
   } catch (e) {
-    console.warn('[wechat-converter] Unsplash download tracking failed:', e);
+    console.warn('[yan-content] Unsplash download tracking failed:', e);
     return false;
   }
 }

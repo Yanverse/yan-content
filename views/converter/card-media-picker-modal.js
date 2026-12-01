@@ -79,7 +79,7 @@ export function showCardMediaPickerModal({ view, sourcePathKey, initialTab, onSe
     const settingApi = view.app?.setting;
     if (settingApi && typeof settingApi.open === 'function') {
       settingApi.open();
-      const tabId = view.plugin?.manifest?.id || 'obsidian-wechat-converter';
+      const tabId = view.plugin?.manifest?.id || 'yan-content';
       if (typeof settingApi.openTabById === 'function') {
         settingApi.openTabById(tabId);
       }

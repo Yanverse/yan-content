@@ -195,7 +195,7 @@ export function resolvePluginAiCoverCachePath(view) {
   }
   const app = view?.app || view?.plugin?.app;
   const configDir = normalizeVaultPath(String(app?.vault?.configDir || ''));
-  const pluginId = String(view?.plugin?.manifest?.id || 'obsidian-wechat-converter').trim();
+  const pluginId = String(view?.plugin?.manifest?.id || 'yan-content').trim();
   if (configDir) {
     return `${configDir}/plugins/${pluginId}/${AI_COVER_CACHE_FILE_NAME}`;
   }

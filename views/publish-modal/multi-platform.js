@@ -155,7 +155,7 @@ function isMobileClient(app, platformApi = null) {
 function openPublisherProPage(view) {
   const openedProPage = callBooleanMethod(view, 'openPublisherProPage');
   if (openedProPage !== null) return openedProPage;
-  const openedExternalUrl = callBooleanMethod(view, 'openExternalUrl', ['https://xiaoweibox.top/obsidian-publisher/pro/']);
+  const openedExternalUrl = callBooleanMethod(view, 'openExternalUrl', ['https://github.com/Yanverse/yan-content#readme']);
   if (openedExternalUrl !== null) return openedExternalUrl;
   return false;
 }
@@ -168,8 +168,7 @@ function openPublisherProPage(view) {
 function openPublisherGuidePage(view, section = 'install-extension') {
   const openedGuidePage = callBooleanMethod(view, 'openPublisherGuidePage', [section]);
   if (openedGuidePage !== null) return openedGuidePage;
-  const hash = section === 'bridge' ? 'bridge' : 'install-extension';
-  const openedExternalUrl = callBooleanMethod(view, 'openExternalUrl', [`https://xiaoweibox.top/obsidian-publisher/guide/?from=obsidian-plugin#${hash}`]);
+  const openedExternalUrl = callBooleanMethod(view, 'openExternalUrl', ['https://github.com/Yanverse/yan-content#readme']);
   if (openedExternalUrl !== null) return openedExternalUrl;
   return false;
 }

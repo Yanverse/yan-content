@@ -42,7 +42,7 @@ import {
   resetFeishuApiUsage,
 } from '../../services/feishu-settings.js';
 
-const FEISHU_SETUP_GUIDE_URL = 'https://xiaoweibox.top/chats/feishu-sync';
+const FEISHU_SETUP_GUIDE_URL = 'https://github.com/Yanverse/yan-content#readme';
 
 /**
  * @param {any} tab

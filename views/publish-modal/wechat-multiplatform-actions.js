@@ -1,4 +1,4 @@
-/*
+﻿/*
 ## 核心功能
 
 实现发布弹窗中的 wechat multiplatform actions 交互能力。
@@ -521,6 +521,11 @@ showMultiPlatformSyncResultModal({ results = [], requestedPlatformIds = [], fata
 ,
 
 async showMultiPlatformSyncModal(options = {}) {
+  const openSettings = this.plugin?.settings?.openWechatSync;
+  if (openSettings && openSettings.enabled === true) {
+    const { showOpenMultiPlatformModal } = await import('./open-multiplatform-modal.js');
+    return showOpenMultiPlatformModal(this, { ...options, obsidianApi });
+  }
   return /** @type {Promise<unknown>} */ (showMultiPlatformPublishModal(this, { ...options, obsidianApi }));
 }
 ,
@@ -551,3 +556,4 @@ showFeishuSyncModal(options = {}) {
 };
 
 export { wechatMultiPlatformActionMethods };
+

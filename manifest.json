@@ -1,10 +1,10 @@
 {
-	"id": "wechat-converter",
-	"name": "Wechat Converter",
-	"version": "2.12.10",
+	"id": "yan-content",
+	"name": "内容分发助手（Yan-Content）",
+	"version": "1.0.0",
 	"minAppVersion": "1.4.0",
-	"description": "Convert Markdown into polished WeChat articles, Feishu cloud docs, and drafts for Xiaohongshu, Zhihu, Toutiao, Douyin, Bilibili, Weibo, and CSDN.",
-	"author": "DavidLam | 公众号：林小卫很行",
-	"authorUrl": "https://github.com/DavidLam-oss",
+	"description": "把 Markdown 一键排版为公众号、飞书与多平台草稿，支持图文卡片导出与浏览器桥接。",
+	"author": "Yanverse",
+	"authorUrl": "https://github.com/Yanverse/yan-content",
 	"isDesktopOnly": false
 }

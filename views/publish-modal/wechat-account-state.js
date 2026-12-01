@@ -66,7 +66,7 @@ showAccountSetupEmptyState() {
   configBtn.onclick = () => {
     modal.close();
     if (!this.openPluginSettings()) {
-      new Notice('请在设置中打开 Obsidian 发布助手并配置公众号账号');
+      new Notice('请在设置中打开 内容分发助手并配置公众号账号');
     }
   };
 
@@ -129,7 +129,7 @@ showSyncFailureActions(message, options = {}) {
   settingsBtn.onclick = () => {
     modal.close();
     if (!this.openPluginSettings()) {
-      new Notice('请在设置中打开 Obsidian 发布助手并配置公众号账号');
+      new Notice('请在设置中打开 内容分发助手并配置公众号账号');
     }
   };
 
