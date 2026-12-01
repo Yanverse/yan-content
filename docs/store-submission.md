@@ -9,10 +9,10 @@
 | id | `yan-content` |
 | name | Yan-Content |
 | 中文名 | 内容分发助手（用于 README 与界面标题；商店 name 仅允许 Basic Latin） |
-| version | 1.0.0 |
+| version | 1.0.1 |
 | minAppVersion | 1.4.0 |
 | author | Yanverse |
-| authorUrl | https://github.com/Yanverse/yan-content |
+| authorUrl | https://github.com/Yanverse |
 | repo | Yanverse/yan-content |
 | isDesktopOnly | true（多平台桥接依赖桌面端 Node 环境） |
 
@@ -20,7 +20,7 @@
 
 **一句话（manifest description）**
 
-> 把 Markdown 一键排版为公众号、飞书与多平台草稿，支持图文卡片导出与浏览器桥接。
+> Convert Markdown into WeChat, Feishu and multi-platform drafts, with image card export and a local browser bridge.
 
 **商店长描述（可直接放 README 开头）**
 

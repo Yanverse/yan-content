@@ -1,10 +1,10 @@
 {
 	"id": "yan-content",
 	"name": "Yan-Content",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "1.4.0",
-	"description": "把 Markdown 一键排版为公众号、飞书与多平台草稿，支持图文卡片导出与浏览器桥接。",
+	"description": "Convert Markdown into WeChat, Feishu and multi-platform drafts, with image card export and a local browser bridge.",
 	"author": "Yanverse",
-	"authorUrl": "https://github.com/Yanverse/yan-content",
+	"authorUrl": "https://github.com/Yanverse",
 	"isDesktopOnly": true
 }

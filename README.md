@@ -1,3 +1,19 @@
+# Yan-Content
+
+Convert Markdown notes into publish-ready content: WeChat articles, Feishu documents, multi-platform drafts and multi-page image cards.
+
+- WeChat: long-form layout, rich-text copy, draft API.
+- Feishu: cloud document sync with image upload.
+- Multi-platform drafts: local WebSocket bridge (`127.0.0.1:9527`) to the open-source [WechatSync](https://www.wechatsync.com/#install) browser extension. Drafts only; final publishing stays manual.
+- Image cards: 3:4 / 3:5 / 9:16, pagination, cover and page numbers.
+- Desktop only. Credentials stay in the local vault. No telemetry, no remote config, no auto-update.
+
+Install: download `main.js`, `manifest.json` and `styles.css` from [Releases](https://github.com/Yanverse/yan-content/releases), put them in `<vault>/.obsidian/plugins/yan-content/`, then enable the plugin in Obsidian. Multi-platform drafts require the WechatSync extension and an MCP token.
+
+Built on the open-source [obsidian-wechat-converter](https://github.com/DavidLam-oss/obsidian-wechat-converter), extended with multi-platform drafting, image cards and a local bridge. MIT licensed.
+
+---
+
 # 内容分发助手（Yan-Content）
 
 把 Obsidian 里的 Markdown，一次性排成能直接用的内容：公众号长文、飞书文档、多平台草稿、图文卡片。
