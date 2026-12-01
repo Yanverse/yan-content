@@ -78,7 +78,10 @@ videos/
 .agents/
 server/
 RELEASE_NOTES/
-.github/
+.github/*
+!.github/workflows/
+.github/workflows/*
+!.github/workflows/ci.yml
 .githooks/
 images/
 

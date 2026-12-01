@@ -59,8 +59,9 @@ import { resolveWechatSyncProLicense } from './wechatsync-settings.js';
  * @property {string} [text]
  */
 
-const PRIMARY_ANNOUNCEMENT_URL = 'https://license.xiaoweibox.top/announcement';
-const FALLBACK_ANNOUNCEMENT_URL = 'https://xiaoweibox.top/api/announcement';
+// 远程活动拉取已停用：本插件不再请求任何上游服务。
+const PRIMARY_ANNOUNCEMENT_URL = '';
+const FALLBACK_ANNOUNCEMENT_URL = '';
 const CACHE_TTL_MS = 60 * 60 * 1000; // 1 小时内存缓存
 
 /** @type {{ data: AnnouncementPayload | null, fetchedAt: number }} */
@@ -132,6 +133,7 @@ async function fetchJsonWithTimeout(url, timeoutMs = 3000) {
  * @returns {Promise<AnnouncementPayload | null>}
  */
 export async function fetchActiveAnnouncement(forceRefresh = false) {
+  if (!PRIMARY_ANNOUNCEMENT_URL && !FALLBACK_ANNOUNCEMENT_URL) return null;
   const now = Date.now();
   if (!forceRefresh && memoryCache.data && now - memoryCache.fetchedAt < CACHE_TTL_MS) {
     return memoryCache.data;

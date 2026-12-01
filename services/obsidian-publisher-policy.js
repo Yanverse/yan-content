@@ -40,10 +40,7 @@ import { normalizeMultiPlatformSyncSettings } from './wechatsync-settings.js';
 const PRODUCT_ID = 'obsidian-publisher';
 const POLICY_CLIENT = 'obsidian-plugin';
 const FALLBACK_LICENSE_PUBLIC_KEY = 'Xm_sBLP69WoJ2LpddMzRYCzVk6G1BlBsGMyHFNq0fUw';
-const LICENSE_WORKER_URLS = [
-  'https://license.xiaoweibox.top',
-  'https://license-cn.xiaoweibox.top',
-];
+const LICENSE_WORKER_URLS = [];
 const POLICY_REQUEST_TIMEOUT_MS = 10000;
 const POLICY_GRACE_SECONDS = 24 * 60 * 60;
 const FALLBACK_FREE_DAILY_PLATFORM_QUOTA = 3;
@@ -310,6 +307,7 @@ async function fetchAndVerifyPolicy(options = {}) {
   if (!fetchImpl) return { kind: 'request_unavailable' };
 
   const endpoints = options.workerUrl ? [options.workerUrl] : LICENSE_WORKER_URLS;
+  if (endpoints.length === 0) return { kind: 'disabled' };
   const body = {
     productId: PRODUCT_ID,
     client: POLICY_CLIENT,

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Check generated file size baseline
+        run: node scripts/check-file-size-baseline.mjs
+
+      - name: Tests (bridge, modal, settings, platform wall)
+        run: >
+          npx vitest run
+          tests/open_wechatsync_bridge.test.js
+          tests/open_multiplatform_modal.test.js
+          tests/about_settings_tab.test.js
+          tests/settings_ui_smoke.test.js
+          tests/platform_wall.test.js
+          tests/sync_modal_actions.test.js
