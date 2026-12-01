@@ -7,7 +7,8 @@
 | 字段 | 值 |
 | --- | --- |
 | id | `yan-content` |
-| name | 内容分发助手（Yan-Content） |
+| name | Yan-Content |
+| 中文名 | 内容分发助手（用于 README 与界面标题；商店 name 仅允许 Basic Latin） |
 | version | 1.0.0 |
 | minAppVersion | 1.4.0 |
 | author | Yanverse |
@@ -52,7 +53,7 @@
 
 ## 五、审核风险提示
 
-- **中文名称**：商店允许非英文名称，但审核可能要求描述清晰；如被要求，可改成 `Yan-Content` 作为 name，中文放 description。
+- **名称**：商店要求 Basic Latin，已用 `Yan-Content`；中文名「内容分发助手」保留在 README 与界面标题。
 - **浏览器扩展依赖**：需在 README 与 PR 描述里写清「多平台发布依赖 WechatSync 扩展，不安装时插件其余功能正常」。
 - **桌面端限制**：桥接依赖 Node，移动端不可用；`isDesktopOnly` 已设为 `true`。
 - **本地端口**：审核会关注监听范围，README 已说明仅 `127.0.0.1`。

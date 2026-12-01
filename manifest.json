@@ -1,6 +1,6 @@
 {
 	"id": "yan-content",
-	"name": "内容分发助手（Yan-Content）",
+	"name": "Yan-Content",
 	"version": "1.0.0",
 	"minAppVersion": "1.4.0",
 	"description": "把 Markdown 一键排版为公众号、飞书与多平台草稿，支持图文卡片导出与浏览器桥接。",
