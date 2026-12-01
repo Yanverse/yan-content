@@ -155,7 +155,7 @@ class AppleStylePlugin extends Plugin {
     this.app.workspace.onLayoutReady(() => {
       this.migrateLegacyConverterLeafTitles().catch((error) => console.warn('同步转换器标题失败:', error));
       // 开源多平台桥常驻：Obsidian 启动即监听，扩展连接后不再随弹窗关闭断开
-      if (this.settings.openWechatSync?.enabled === true) {
+      if (getPluginSettings(this)['openWechatSync']?.enabled === true) {
         getOpenWechatSyncBridge(this).start().catch((error) => {
           console.warn('[OpenWechatSync] warm start failed:', error);
         });
