@@ -36,25 +36,19 @@
 - [x] 插件名称不含 "Obsidian"。
 - [x] 端口只监听 `127.0.0.1`。
 
-## 四、提交流程
+## 四、提交流程（2026 现行）
 
-1. 把仓库从私有转为公开（商店要求公开仓库）。
-2. 打 tag `1.0.0`，创建 GitHub Release，上传 `main.js`、`manifest.json`、`styles.css` 和压缩包。
-3. Fork `obsidianmd/obsidian-releases`。
-4. 在 `community-plugins.json` 末尾加入：
+> `obsidianmd/obsidian-releases` 已关闭 PR 提交，社区目录改为 Web 提交流程。
 
-```json
-{
-  "id": "yan-content",
-  "name": "内容分发助手（Yan-Content）",
-  "author": "Yanverse",
-  "description": "把 Markdown 一键排版为公众号、飞书与多平台草稿，支持图文卡片导出与浏览器桥接。",
-  "repo": "Yanverse/yan-content"
-}
-```
+1. 仓库已公开：`Yanverse/yan-content`。
+2. 确认 `manifest.json` 的 `version` 与 GitHub Release 的 tag 一致（当前 `1.0.0` / `v1.0.0`）。
+3. 打开 [community.obsidian.md](https://community.obsidian.md)，用 Obsidian 账号登录。
+4. 在个人资料里关联 GitHub 账号，用于验证仓库归属。
+5. 添加插件，填写仓库地址 `Yanverse/yan-content`，提交。
+6. 目录会自动审核并给出问题清单；按提示改代码、递增版本、发布新 Release。
+7. 审核通过后点 Publish，插件即可在 Obsidian 内直接安装。
 
-5. 向 `obsidianmd/obsidian-releases` 提交 PR，说明插件用途、依赖的浏览器扩展与桌面端限制。
-6. 按审核意见修改；审核通过后插件会出现在社区插件列表。
+参考：[Submit your plugin](https://docs.obsidian.md/Plugins/Releasing/Submit+your+plugin)。
 
 ## 五、审核风险提示
 
