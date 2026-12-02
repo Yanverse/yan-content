@@ -15,6 +15,16 @@ Built on the open-source [obsidian-wechat-converter](https://github.com/DavidLam
 - **AI layout**: optional custom model providers for layout and cover suggestions.
 - **Safety**: local settings snapshots (`data.json.bak`) and guards against accidental credential clearing.
 
+## Multi-platform publishing: what you need
+
+Multi-platform drafts are **not** a cloud service. They use the browser you are already logged into, plus a local bridge started by this plugin.
+
+1. Install the open-source [WechatSync](https://www.wechatsync.com/#install) extension in Chrome or Edge.
+2. Open the extension settings, turn on **MCP connection**, and copy the token.
+3. In Obsidian: **Settings → Yan-Content → Multi-platform**, keep port `9527`, paste the token, and click **Test connection**.
+4. Keep the browser open and the extension connected while syncing. The plugin listens on `127.0.0.1:9527`; if the browser or the extension is closed, multi-platform drafts are unavailable.
+5. The plugin only fills drafts. Publishing on each platform is still a manual click.
+
 ## Requirements
 
 - Obsidian 1.4.0 or later, desktop only (the bridge uses Node APIs).
