@@ -25,6 +25,10 @@ Multi-platform drafts are **not** a cloud service. They use the browser you are 
 4. Keep the browser open and the extension connected while syncing. The plugin listens on `127.0.0.1:9527`; if the browser or the extension is closed, multi-platform drafts are unavailable.
 5. The plugin only fills drafts. Publishing on each platform is still a manual click.
 
+### One-click setup (Windows)
+
+Download `setup-bridge.bat` from the [latest release](https://github.com/Yanverse/yan-content/releases/latest) (or `scripts/setup-bridge.bat` in this repo) and double-click it. The script detects your vault, closes Obsidian when you confirm, asks for the MCP token, writes the bridge settings, enables the plugin and starts Obsidian again.
+
 ## Requirements
 
 - Obsidian 1.4.0 or later, desktop only (the bridge uses Node APIs).

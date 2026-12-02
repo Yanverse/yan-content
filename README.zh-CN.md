@@ -31,6 +31,10 @@
 4. 同步草稿时**浏览器要保持打开、扩展保持连接**。插件只监听本机 `127.0.0.1:9527`；浏览器或扩展关掉，多平台发布就用不了。
 5. 插件只负责填草稿，各平台的最终发布仍需你手动点。
 
+### Windows 一键配置
+
+从 [最新 Release](https://github.com/Yanverse/yan-content/releases/latest) 下载 `setup-bridge.bat`（或本仓库 `scripts/setup-bridge.bat`），双击运行。脚本会自动找到知识库、提示关闭 Obsidian、让你粘贴 MCP Token，然后写入桥接配置、启用插件并重新启动 Obsidian。
+
 ## 系统要求
 
 - Obsidian 1.4.0 及以上，桌面版（多平台桥接依赖 Node 运行环境）。
