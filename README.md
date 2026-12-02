@@ -116,6 +116,10 @@ Layout:
 - `tests/`: Vitest regression tests
 - `scripts/`: build and release helpers
 
+## 中文说明
+
+多平台发布不是云端服务：需要先在 Chrome 或 Edge 安装开源 WechatSync 扩展，开启「MCP 连接」并把 Token 填入插件设置；插件会在本机启动 `127.0.0.1:9527` 的桥接服务，同步草稿时浏览器必须保持打开、扩展保持连接。插件只负责填草稿，最终发布由你在各平台手动确认。完整中文文档见 [README.zh-CN.md](README.zh-CN.md)。
+
 ## License
 
 MIT. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
