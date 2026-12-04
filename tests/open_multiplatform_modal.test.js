@@ -4,6 +4,7 @@ import {
   installModalCapture,
 } from './helpers/multi-platform-modal-fixtures.js';
 import { showOpenMultiPlatformModal } from '../views/publish-modal/open-multiplatform-modal.js';
+import { resolveImageHostCandidates } from '../services/open-wechatsync-publish.js';
 
 function makeBridge() {
   return {
@@ -28,6 +29,18 @@ function makeBridge() {
     })),
   };
 }
+
+describe('open multi-platform image hosts', () => {
+  it('puts zhihu first and never uses aliyun as image host', () => {
+    expect(resolveImageHostCandidates('zhihu')[0]).toBe('zhihu');
+    expect(resolveImageHostCandidates('weibo')[0]).toBe('weibo');
+    expect(resolveImageHostCandidates('aliyun')).not.toContain('aliyun');
+    expect(resolveImageHostCandidates('aliyun')).toEqual(
+      expect.arrayContaining(['zhihu', 'weibo'])
+    );
+    expect(resolveImageHostCandidates('aliyun')).not.toContain('juejin');
+  });
+});
 
 describe('open multi-platform modal', () => {
   let modalCapture;

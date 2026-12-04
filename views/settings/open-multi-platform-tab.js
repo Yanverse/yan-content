@@ -38,6 +38,7 @@ function readSettings(plugin) {
     enabled: value.enabled !== false,
     port: Number(value.port) > 0 ? Number(value.port) : 9527,
     token: typeof value.token === 'string' ? value.token : '',
+    imageHost: typeof value.imageHost === 'string' ? value.imageHost : 'zhihu',
   };
 }
 
@@ -99,6 +100,31 @@ export function renderOpenMultiPlatformSettingsTab(tab, containerEl) {
     await saveSettings(tab);
   };
 
+  const imageHostRow = form.createDiv();
+  imageHostRow.setCssStyles({ display: 'grid', gap: '4px' });
+  imageHostRow.createEl('label', { text: '图片图床' });
+  const imageHostSelect = imageHostRow.createEl('select');
+  const imageHostOptions = [
+    ['zhihu', '知乎（推荐）'],
+    ['weibo', '微博'],
+  ];
+  for (const [value, label] of imageHostOptions) {
+    const option = imageHostSelect.createEl('option', { value, text: label });
+    if (value === settings.imageHost) option.selected = true;
+  }
+  imageHostSelect.setCssStyles({ width: '220px', maxWidth: '100%' });
+  imageHostRow.createEl('div', {
+    text: '只使用知乎/微博公网图床；掘金返回私有 CDN、简书返回 data URI，阿里云/头条/公众号带鉴权，都不适合跨平台。',
+    cls: 'apple-settings-tab-intro-desc',
+  });
+  imageHostSelect.onchange = async () => {
+    plugin.settings.openWechatSync = {
+      ...readSettings(plugin),
+      imageHost: imageHostSelect.value || 'zhihu',
+    };
+    await saveSettings(tab);
+  };
+
   const tokenRow = form.createDiv();
   tokenRow.setCssStyles({ display: 'grid', gap: '4px' });
   tokenRow.createEl('label', { text: 'MCP Token' });
@@ -117,8 +143,12 @@ export function renderOpenMultiPlatformSettingsTab(tab, containerEl) {
 
   const testBtn = form.createEl('button', { text: '测试连接并读取平台', cls: 'mod-cta' });
   testBtn.setCssStyles({ width: 'fit-content' });
+  const hostTestBtn = form.createEl('button', { text: '测试图床（上传一张测试图）' });
+  hostTestBtn.setCssStyles({ width: 'fit-content' });
   const platformList = containerEl.createDiv();
   platformList.setCssStyles({ marginTop: '12px', display: 'grid', gap: '6px' });
+  const hostTestList = containerEl.createDiv();
+  hostTestList.setCssStyles({ marginTop: '8px', display: 'grid', gap: '4px', fontSize: '13px' });
 
   async function testConnection() {
     testBtn.disabled = true;
@@ -130,6 +160,7 @@ export function renderOpenMultiPlatformSettingsTab(tab, containerEl) {
         ...readSettings(plugin),
         port: Number(portInput.value) > 0 ? Number(portInput.value) : 9527,
         token: tokenInput.value.trim(),
+        imageHost: imageHostSelect.value || 'zhihu',
       };
       await saveSettings(tab);
       const bridge = getOpenWechatSyncBridge(plugin);
@@ -161,5 +192,55 @@ export function renderOpenMultiPlatformSettingsTab(tab, containerEl) {
       testBtn.disabled = false;
     }
   }
+  async function testImageHosts() {
+    hostTestBtn.disabled = true;
+    hostTestList.empty?.();
+    try {
+      const bridge = getOpenWechatSyncBridge(plugin);
+      await bridge.start();
+      const connected = await bridge.waitForConnection(12000);
+      if (!connected) {
+        hostTestList.createDiv({ text: '❌ 浏览器扩展未连接，先完成上面的连接测试。' });
+        return;
+      }
+      const doc = containerEl.ownerDocument || document;
+      const canvas = doc.createElement('canvas');
+      canvas.width = 240;
+      canvas.height = 240;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('无法创建测试图片');
+      ctx.fillStyle = '#2F5BFF';
+      ctx.fillRect(0, 0, 240, 240);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText('IMAGE TEST', 28, 128);
+      const base64 = canvas.toDataURL('image/png').split(',')[1];
+      const hosts = ['zhihu', 'juejin', 'weibo', 'jianshu', 'woshipm'];
+      for (const host of hosts) {
+        const row = hostTestList.createDiv();
+        row.setText(`⏳ ${host} 上传中…`);
+        try {
+          const result = await bridge.uploadImageChunked(base64, 'image/png', host);
+          const url = String(result?.url || '');
+          if (!/^https?:\/\//i.test(url)) {
+            throw new Error(`返回非公网 URL：${url.slice(0, 80)}`);
+          }
+          if (/-private\./i.test(url)) {
+            throw new Error(`返回私有 CDN，跨平台不可用：${url.slice(0, 80)}`);
+          }
+          row.setText(`✅ ${host}：${url}`);
+          row.setCssStyles({ color: 'var(--text-success)' });
+        } catch (error) {
+          row.setText(`❌ ${host}：${error?.message || error}`);
+          row.setCssStyles({ color: 'var(--text-error)' });
+        }
+      }
+    } catch (error) {
+      hostTestList.createDiv({ text: '测试失败：' + (error?.message || error) });
+    } finally {
+      hostTestBtn.disabled = false;
+    }
+  }
   testBtn.onclick = testConnection;
+  hostTestBtn.onclick = testImageHosts;
 }

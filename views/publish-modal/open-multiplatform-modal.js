@@ -48,6 +48,7 @@ function getOpenSettings(plugin) {
     port: Number(settings.port) > 0 ? Number(settings.port) : 9527,
     token: typeof settings.token === 'string' ? settings.token : '',
     selectedPlatforms: Array.isArray(settings.selectedPlatforms) ? settings.selectedPlatforms : [],
+    imageHost: typeof settings.imageHost === 'string' ? settings.imageHost : 'zhihu',
   };
 }
 
@@ -168,6 +169,12 @@ export async function showOpenMultiPlatformModal(view, options = {}) {
   platformActions.setCssStyles({ display: 'flex', gap: '6px' });
   const selectAllBtn = platformActions.createEl('button', { text: '全选' });
   const clearBtn = platformActions.createEl('button', { text: '清空' });
+  const wechatHint = platformSection.createDiv({
+    cls: 'wechat-multiplatform-intro-text',
+    text: '微信公众号：建议用右侧「复制」或「微信草稿箱」保留插件主题排版；从多平台发送会使用平台默认排版。',
+  });
+  wechatHint.setCssStyles({ fontSize: '12px', opacity: '0.75', margin: '4px 0 2px' });
+
   const listEl = platformSection.createDiv({ cls: 'wechat-multiplatform-list' });
   // 平台列表用响应式网格：按最长平台名计算最小列宽，一行 3~4 个。
   listEl.setCssStyles({
@@ -191,6 +198,27 @@ export async function showOpenMultiPlatformModal(view, options = {}) {
     text: publishMeta?.coverSrc ? '已检测到封面，将随文章一起发送。' : '未检测到封面；平台会使用正文首图或默认封面。',
   });
   metaHint.setCssStyles({ fontSize: '12px', opacity: '0.8' });
+
+  const imageHostRow = metaSection.createDiv();
+  imageHostRow.setCssStyles({ display: 'grid', gap: '4px' });
+  imageHostRow.createEl('label', { text: '图片图床（先上传到这里，再分发给各平台）' });
+  const imageHostSelect = imageHostRow.createEl('select');
+  const imageHostOptions = [
+    ['zhihu', '知乎（推荐）'],
+    ['weibo', '微博'],
+  ];
+  for (const [value, label] of imageHostOptions) {
+    const option = imageHostSelect.createEl('option', { value, text: label });
+    if (value === settings.imageHost) option.selected = true;
+  }
+  imageHostSelect.setCssStyles({ width: '220px', maxWidth: '100%' });
+  imageHostRow.createDiv({
+    cls: 'wechat-multiplatform-intro-text',
+    text: '只使用知乎/微博公网图床；掘金返回私有 CDN、简书返回 data URI，都不能跨平台。',
+  }).setCssStyles({ fontSize: '12px', opacity: '0.8' });
+  imageHostSelect.onchange = () => {
+    persistSettings();
+  };
 
   const footer = modal.contentEl.createDiv({ cls: 'wechat-multiplatform-footer' });
   footer.setCssStyles({
@@ -232,6 +260,7 @@ export async function showOpenMultiPlatformModal(view, options = {}) {
       port: settings.port,
       token: tokenInput.value.trim(),
       selectedPlatforms: Array.from(selected),
+      imageHost: imageHostSelect.value || 'zhihu',
     };
     if (typeof view.plugin.saveSettings === 'function') {
       view.plugin.saveSettings().catch(() => {});
@@ -467,6 +496,7 @@ export async function showOpenMultiPlatformModal(view, options = {}) {
         title,
         cover,
         noteFile,
+        imageHost: imageHostSelect.value || 'zhihu',
       });
       progressText.setText('同步完成，请到各平台草稿箱确认。');
       renderResults(result);

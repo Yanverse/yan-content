@@ -1,7 +1,7 @@
 {
 	"id": "yan-content",
 	"name": "Yan-Content",
-	"version": "1.0.3",
+	"version": "1.0.4",
 	"minAppVersion": "1.4.0",
 	"description": "Convert Markdown into WeChat, Feishu and multi-platform drafts, with image card export and a local browser bridge.",
 	"author": "Yanverse",

@@ -32,7 +32,21 @@
 import { resolveArticleImages, formatArticleImageWarnings } from './article-image-assets.js';
 import { stripMarkdownFrontmatter } from './markdown-utils.js';
 
-const IMAGE_HOST_FALLBACKS = ['weibo', 'zhihu', 'juejin'];
+// WechatSync 的 uploadImage 只对这几个平台稳定可用；它们的图片 URL 是公开的，
+// 其他平台（阿里云/百家号/头条/什么值得买/公众号）的 URL 常带鉴权或防盗链，
+// 不能作为跨平台图床。
+// 实测：知乎 picx.zhimg.com、微博 sinaimg.cn 返回公网 URL，跨平台可用。
+// 掘金返回 p0-xtjj-private.juejin.cn（私有 CDN），简书返回 data URI，
+// 人人都是产品经理上传失败，都不能作为跨平台图床。
+const IMAGE_HOSTS = ['zhihu', 'weibo'];
+
+export function resolveImageHostCandidates(preferred) {
+  const requested = String(preferred || '').trim().toLowerCase();
+  return unique([
+    IMAGE_HOSTS.includes(requested) ? requested : '',
+    ...IMAGE_HOSTS,
+  ]);
+}
 
 function unique(values) {
   const seen = new Set();
@@ -78,36 +92,46 @@ function replaceAssetRefs(markdown, urlById) {
   return output;
 }
 
-async function uploadAssets(bridge, assets, platformCandidates) {
+async function uploadAssets(bridge, assets, imageHosts) {
   const urlById = new Map();
+  const hostById = new Map();
   const warnings = [];
-  const hosts = unique(platformCandidates);
+  const hosts = unique(imageHosts);
   let uploaded = 0;
   for (const asset of assets) {
     if (!asset || !asset.base64) continue;
     let lastError = null;
     let success = false;
+    const hostErrors = [];
     for (const host of hosts) {
       try {
         const result = await bridge.uploadImageChunked(asset.base64, asset.mimeType || 'image/png', host);
         const url = result && result.url ? String(result.url) : '';
         if (!url) throw new Error('图床没有返回 URL');
+        if (!/^https?:\/\//i.test(url)) {
+          throw new Error(`图床 ${host} 返回的不是公网 URL`);
+        }
         urlById.set(String(asset.id), url);
+        hostById.set(String(asset.id), host);
         uploaded += 1;
         success = true;
         break;
       } catch (error) {
         lastError = error;
+        hostErrors.push(`${host}: ${error?.message || error}`);
       }
     }
     if (!success) {
-      warnings.push(`图片上传失败：${asset.filename || asset.id}（${lastError?.message || '未知错误'}）`);
+      warnings.push(
+        `图片上传失败：${asset.filename || asset.id}` +
+        `（${hostErrors.join('；') || lastError?.message || '未知错误'}）`
+      );
     }
   }
-  return { urlById, warnings, uploaded };
+  return { urlById, hostById, warnings, uploaded };
 }
 
-async function resolveCoverUrl(bridge, cover, assets, platformCandidates) {
+async function resolveCoverUrl(bridge, cover, assets, imageHosts) {
   const value = String(cover || '').trim();
   if (!value) return '';
   if (/^(https?:\/\/|data:image\/)/i.test(value)) return value;
@@ -115,11 +139,12 @@ async function resolveCoverUrl(bridge, cover, assets, platformCandidates) {
     const id = value.slice('asset://'.length);
     const asset = (assets || []).find((item) => String(item.id) === id);
     if (!asset || !asset.base64) return '';
-    const hosts = unique(platformCandidates);
+    const hosts = unique(imageHosts);
     for (const host of hosts) {
       try {
         const result = await bridge.uploadImageChunked(asset.base64, asset.mimeType || 'image/png', host);
-        if (result && result.url) return String(result.url);
+        const url = result && result.url ? String(result.url) : '';
+        if (url && /^https?:\/\//i.test(url)) return url;
       } catch (error) {
         /* try next host */
       }
@@ -139,41 +164,47 @@ export async function prepareOpenWechatSyncArticle(view, options = {}) {
     cover: coverInput,
   });
 
-  const warnings = [];
   if (resolved.warnings && resolved.warnings.length) {
     const summary = formatArticleImageWarnings(resolved.warnings);
-    if (summary) warnings.push(summary);
+    if (summary) {
+      throw new Error(`图片解析失败：${summary}`);
+    }
   }
 
-  const platformCandidates = unique([
-    ...(options.platforms || []),
-    ...IMAGE_HOST_FALLBACKS,
-  ]);
-  const uploadResult = await uploadAssets(options.bridge, resolved.assets || [], platformCandidates);
-  warnings.push(...uploadResult.warnings);
+  const imageHosts = resolveImageHostCandidates(options.imageHost);
+  const uploadResult = await uploadAssets(options.bridge, resolved.assets || [], imageHosts);
+  const assetCount = (resolved.assets || []).filter((asset) => asset && asset.base64).length;
+  if (assetCount > 0 && uploadResult.uploaded < assetCount) {
+    throw new Error(
+      `图片上传失败：${uploadResult.warnings.join('；') || '没有可用图床'}。` +
+      '这不是文章图片本身的问题，是 WechatSync 扩展的图床上传接口失败；' +
+      '请到设置页点「测试图床」逐个测试，或换一个图床/升级扩展。'
+    );
+  }
 
   let markdown = replaceAssetRefs(resolved.markdown, uploadResult.urlById);
   const cover = await resolveCoverUrl(
     options.bridge,
     resolved.cover,
     resolved.assets || [],
-    platformCandidates
+    imageHosts
   );
 
-  // 兜底：仍有 asset:// 说明图片没上传成功，替换为图注文本，避免扩展把占位符当正文。
+  // 到这里理论上不应再有 asset://；如果还有，宁可中止，也不要发半篇坏图。
   const leftover = markdown.match(/asset:\/\/[A-Za-z0-9_-]+/g) || [];
   if (leftover.length) {
-    warnings.push(`有 ${leftover.length} 张图片未能上传，已从正文移除，请检查登录态后重试`);
-    markdown = markdown.replace(/!\[([^\]]*)\]\(asset:\/\/[A-Za-z0-9_-]+\)/g, (_m, alt) => alt ? `（${alt}）` : '');
-    markdown = markdown.replace(/asset:\/\/[A-Za-z0-9_-]+/g, '');
+    throw new Error(`还有 ${leftover.length} 张图片没有公开 URL，已中止同步，请检查图床登录态。`);
   }
 
+  const usedHosts = unique(Array.from(uploadResult.hostById.values()));
   return {
     markdown,
     content: '',
     cover,
-    warnings,
+    warnings: [],
     uploadedCount: uploadResult.uploaded,
+    imageHost: usedHosts[0] || imageHosts[0] || '',
+    imageHosts: usedHosts,
     assets: resolved.assets || [],
   };
 }

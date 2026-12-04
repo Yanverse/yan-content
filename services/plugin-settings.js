@@ -162,6 +162,8 @@ export function createDefaultSettings() {
       port: 9527,
       token: '',
       selectedPlatforms: [],
+      // 图片先上传到公开图床；默认知乎（公开 URL，跨平台可下载）
+      imageHost: 'zhihu',
     },
     feishuSync: createDefaultFeishuSyncSettings(),
     wechatAppId: '',
@@ -198,6 +200,10 @@ export function normalizeLoadedSettings(loadedData, options = {}) {
 
   settings.multiPlatformSync = normalizeMultiPlatformSyncSettings(settings.multiPlatformSync);
   const openWechatSync = toRecord(settings.openWechatSync);
+  const openImageHosts = ['zhihu', 'weibo'];
+  const requestedImageHost = typeof openWechatSync.imageHost === 'string'
+    ? openWechatSync.imageHost.trim().toLowerCase()
+    : '';
   settings.openWechatSync = {
     enabled: openWechatSync.enabled !== false,
     port: Number(openWechatSync.port) > 0 ? Math.floor(Number(openWechatSync.port)) : 9527,
@@ -205,6 +211,7 @@ export function normalizeLoadedSettings(loadedData, options = {}) {
     selectedPlatforms: Array.isArray(openWechatSync.selectedPlatforms)
       ? openWechatSync.selectedPlatforms.map((id) => String(id)).filter(Boolean)
       : [],
+    imageHost: openImageHosts.includes(requestedImageHost) ? requestedImageHost : 'zhihu',
   };
   settings.feishuSync = normalizeFeishuSyncSettings(settings.feishuSync);
 
