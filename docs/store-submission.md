@@ -11,7 +11,7 @@
 | id | `yan-content` |
 | name | Yan-Content |
 | 中文名 | 内容分发助手（用于 README 与界面标题；商店 name 仅允许 Basic Latin） |
-| version | 1.0.3 |
+| version | 1.0.4 |
 | minAppVersion | 1.4.0 |
 | author | Yanverse |
 | authorUrl | https://github.com/Yanverse |
@@ -31,7 +31,7 @@
 ## 三、提交前检查
 
 - [x] `manifest.json` 字段完整：id、name、version、minAppVersion、description、author、authorUrl、isDesktopOnly。
-- [x] `versions.json` 包含 `1.0.0: 1.4.0`。
+- [x] `versions.json` 包含 `1.0.4: 1.4.0`。
 - [x] 仓库根目录有 `README.md`、`LICENSE`、`NOTICE`、`THIRD-PARTY-NOTICES.md`。
 - [x] Release 附件包含 `main.js`、`manifest.json`、`styles.css`（README 说明的安装方式与附件一致）。
 - [x] 无遥测、无远程配置、无自动更新。

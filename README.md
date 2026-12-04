@@ -130,4 +130,4 @@ MIT. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [THIRD-PARTY-NOTICES.md](THIRD
 
 ## Version
 
-Current version `1.0.3`. See [Releases](https://github.com/Yanverse/yan-content/releases) for changes.
+Current version `1.0.4`. See [Releases](https://github.com/Yanverse/yan-content/releases) for changes.
